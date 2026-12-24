@@ -26,53 +26,43 @@ export default async function Home() {
   return (
     <>
 
-      <main>
-        <section className="hero">
-          <div className="hero-glow" aria-hidden />
-          <div className="hero-in">
+      <main className="home">
+        <section className="poster">
+          <div className="poster-rays" aria-hidden />
+          <div className="poster-in">
             <span className="eyebrow"><span className="dot" /> ইউনিয়ন পরিষদ নির্বাচন {date && `· ${date}`}</span>
-            <div className="hero-grid">
-              <div className="hero-photo-wrap">
-                <img src={c.photo} alt={c.name} className="hero-photo" />
-                <div className="marka-badge">
-                  <img src={c.markaImage} alt={c.marka} />
-                </div>
-              </div>
-              <div className="hero-text">
-                <p className="hero-post">{c.post}</p>
-                <h1>{c.name}</h1>
-                <div className="chips">
-                  <span>{c.ward}</span>
-                  <span>{c.union}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="vote-for">
-              <div>
-                <small>ভোট দিন</small>
-                <b>{c.marka}</b>
-                <small>মার্কায়</small>
-              </div>
+            <div className="poster-photo"><img src={c.photo} alt={c.name} /></div>
+            <div className="vote-for wide-only">
               <img src={c.markaImage} alt="" />
+              <div><small>ভোট দিন</small><b>{c.marka}</b><small>মার্কায়</small></div>
             </div>
-
-            <p className="slogan">“{c.slogan}”</p>
-
-            <div className="hero-cta">
-              {c.slipEnabled
-                ? <a href="/slip" className="btn-light"><Search size={20} /> ভোটার স্লিপ খুঁজুন</a>
-                : <a href="/about" className="btn-light"><User size={20} /> প্রার্থী পরিচিতি</a>}
-              {c.phone && <a href={`tel:${c.phone}`} className="btn-glass"><Phone size={20} /> কল করুন</a>}
-            </div>
-
-            <div className="cd-wrap">
-              <p className="cd-title"><Clock size={16} /> ভোটের বাকি</p>
-              <Countdown target={c.electionDate} />
+          </div>
+          <div className="poster-band">
+            <div className="poster-name">
+              <div>
+                <h1>{c.name}</h1>
+                <p className="poster-post">{c.post}</p>
+                <p className="poster-place">{c.ward}, {c.union}</p>
+              </div>
+              <div className="vote-for phone-only">
+                <img src={c.markaImage} alt="" />
+                <div><small>ভোট দিন</small><b>{c.marka}</b><small>মার্কায়</small></div>
+              </div>
+              <div className="hero-cta">
+                {c.slipEnabled
+                  ? <a href="/slip" className="btn-light"><Search size={20} /> ভোটার স্লিপ খুঁজুন</a>
+                  : <a href="/about" className="btn-light"><User size={20} /> প্রার্থী পরিচিতি</a>}
+                {c.phone && <a href={`tel:${c.phone}`} className="btn-glass"><Phone size={20} /> কল করুন</a>}
+              </div>
             </div>
           </div>
         </section>
 
+        <section className="cd-wrap">
+          <p className="cd-title"><Clock size={18} /> ভোটের বাকি</p>
+          <Countdown target={c.electionDate} />
+          <p className="slogan">“{c.slogan}”</p>
+        </section>
 
         <section className="section first">
           <a href="/about" className="about-teaser">
