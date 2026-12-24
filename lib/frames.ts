@@ -20,10 +20,10 @@ export type FrameOpts = {
 
 export type FrameDesign = { id: string; label: string; draw: (ctx: CanvasRenderingContext2D, o: FrameOpts) => void };
 
-const GREEN = "#6b1236";
-const GREEN_D = "#3a0a1e";
+const GREEN = "#007a4d";
+const GREEN_D = "#00492f";
 const RED = "#e0262f";
-const GOLD = "#ffb81c";
+const GOLD = "#ffd21f";
 
 function cover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number, zoom = 1, focusY = 0.4) {
   const s = Math.max(w / img.width, h / img.height) * zoom;
@@ -96,13 +96,13 @@ function campaignDraw(ctx: CanvasRenderingContext2D, o: FrameOpts, support: bool
   {
     // পটভূমি
     const bg = ctx.createLinearGradient(0, 0, 0, SIZE);
-    bg.addColorStop(0, "#ffc233"); bg.addColorStop(0.5, "#f5a300"); bg.addColorStop(1, "#ffb81c");
+    bg.addColorStop(0, "#d4181f"); bg.addColorStop(0.5, "#c4161c"); bg.addColorStop(1, "#8f0f16");
     ctx.fillStyle = bg; ctx.fillRect(0, 0, SIZE, SIZE);
     // পাশের হালকা পাহাড় (নিচে)
-    ctx.fillStyle = "#ffd36b";
+    ctx.fillStyle = "#0b8a54";
     ctx.beginPath(); ctx.moveTo(0, 790); ctx.quadraticCurveTo(250, 700, 540, 720); ctx.quadraticCurveTo(830, 700, SIZE, 760); ctx.lineTo(SIZE, SIZE); ctx.lineTo(0, SIZE); ctx.closePath(); ctx.fill();
     const hill = ctx.createLinearGradient(0, 780, 0, SIZE);
-    hill.addColorStop(0, "#8e1c48"); hill.addColorStop(1, "#f5a300");
+    hill.addColorStop(0, "#007a4d"); hill.addColorStop(1, "#00492f");
     ctx.fillStyle = hill;
     ctx.beginPath(); ctx.moveTo(0, 805); ctx.quadraticCurveTo(250, 720, 540, 740); ctx.quadraticCurveTo(830, 720, SIZE, 775); ctx.lineTo(SIZE, SIZE); ctx.lineTo(0, SIZE); ctx.closePath(); ctx.fill();
 
@@ -133,7 +133,7 @@ function campaignDraw(ctx: CanvasRenderingContext2D, o: FrameOpts, support: bool
 
     // বড় বৃত্ত: রিং + ছবি
     const cx = 540, cy = 485, r = 400;
-    ctx.fillStyle = "#a51c4d";
+    ctx.fillStyle = GOLD;
     ctx.beginPath(); ctx.arc(cx, cy, r + 22, 0, Math.PI * 2); ctx.fill();
     ctx.save();
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
@@ -143,7 +143,7 @@ function campaignDraw(ctx: CanvasRenderingContext2D, o: FrameOpts, support: bool
     ctx.restore();
 
     // বাঁয়ে: তারিখ ও কেন্দ্র
-    ctx.fillStyle = "#5b0f2e";
+    ctx.fillStyle = "#00492f";
     ctx.beginPath(); ctx.arc(185, 790, 165, Math.PI, 0); ctx.lineTo(350, SIZE); ctx.lineTo(20, SIZE); ctx.closePath(); ctx.fill();
     ctx.fillStyle = hill; ctx.fillRect(0, 900, SIZE, SIZE - 900);
     const d = o.electionDate ? new Date(o.electionDate) : null;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getSettings } from "@/lib/settings";
 import { getManifesto } from "@/lib/manifesto";
 import { toBn } from "@/lib/bn";
+import { Bunting } from "@/components/Campaign";
 import ShareSite from "@/components/ShareSite";
 import { Baby, Book, Check, Hand, Heart, Leaf, Quote, Road, Scale, Shield, Star, Users } from "@/components/Icons";
 
@@ -24,6 +25,7 @@ export default async function ManifestoPage() {
   return (
     <main>
       <section className="mf-hero">
+        <Bunting />
         <span className="eyebrow"><span className="dot" /> {c.ward} · {c.marka} মার্কা</span>
         <h1>{m.title}</h1>
         <p className="mf-tag">“{m.tagline}”</p>

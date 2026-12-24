@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getSettings } from "@/lib/settings";
 import { guide as g } from "@/lib/guide";
 import { toBn } from "@/lib/bn";
+import { Bunting } from "@/components/Campaign";
 import ShareSite from "@/components/ShareSite";
 import { AlertTriangle, Calendar, Check, Heart, Megaphone, Quote, Scale, Share, Shield, Users } from "@/components/Icons";
 
@@ -19,7 +20,8 @@ export default async function GuidePage() {
   let n = 0;
   return (
     <main>
-      <section className="mf-hero guide-hero">
+      <section className="mf-hero">
+        <Bunting />
         <span className="eyebrow"><span className="dot" /> ভোটার সহায়িকা</span>
         <h1>{g.title}</h1>
         <p className="mf-tag">{g.tagline}</p>

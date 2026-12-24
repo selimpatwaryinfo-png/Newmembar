@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/settings";
+import { Bunting } from "@/components/Campaign";
 import { Award, Calendar, Flag, Home, Landmark, Mail, MapPin, Moon, Star, User, Users } from "@/components/Icons";
 
 export const revalidate = 30;
@@ -30,6 +31,7 @@ export default async function AboutPage() {
   return (
     <main>
       <section className="about-hero">
+        <Bunting />
         <img src={c.photo} alt={c.name} className="about-photo" />
         <h1>{c.name}</h1>
         <p>{c.ward}ের {c.post}</p>
@@ -93,6 +95,7 @@ export default async function AboutPage() {
 
       <section className="section">
         <div className="final-cta">
+          <Bunting />
           <img src={c.markaImage} alt="" />
           <h3>{c.ward}ের মেম্বার পদে<br />{c.marka} মার্কায় ভোট দিন</h3>
           {c.slipEnabled && <a href="/slip" className="btn-light"><Star size={20} /> আপনার ভোটার স্লিপ দেখুন</a>}

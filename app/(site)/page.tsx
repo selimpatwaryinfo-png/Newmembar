@@ -1,7 +1,8 @@
 import { getSettings } from "@/lib/settings";
 import Countdown from "@/components/Countdown";
 import ShareSite from "@/components/ShareSite";
-import { AlertTriangle, Calendar, Card, Chat, Check, Clock, Facebook, Image as ImageIcon, MapPin, Phone, Search, User, Users } from "@/components/Icons";
+import { AlertTriangle, Calendar, Card, Check, Facebook, Image as ImageIcon, MapPin, Phone, Search, User, Users } from "@/components/Icons";
+import { Bunting, Crowd, Flag } from "@/components/Campaign";
 import { toBn } from "@/lib/bn";
 import { getManifesto } from "@/lib/manifesto";
 
@@ -19,73 +20,49 @@ export default async function Home() {
   const c = await getSettings();
   const gallery = c.gallery ?? [];
   const manifesto = getManifesto(c);
-  const wa = c.whatsapp ? `https://wa.me/${c.whatsapp}` : "";
   const shareText = `${c.marka} মার্কায় ভোট দিন — ${c.name}। আপনার ভোটার স্লিপ খুঁজুন:`;
   const date = bnLongDate(c.electionDate);
 
   return (
     <>
-
       <main className="home">
-        <section className="poster">
-          <div className="poster-rays" aria-hidden />
-          <div className="poster-in">
-            <span className="eyebrow"><span className="dot" /> ইউনিয়ন পরিষদ নির্বাচন {date && `· ${date}`}</span>
-            <div className="poster-photo"><img src={c.photo} alt={c.name} /></div>
-            <div className="vote-for wide-only">
-              <img src={c.markaImage} alt="" />
-              <div><small>ভোট দিন</small><b>{c.marka}</b><small>মার্কায়</small></div>
-            </div>
+        <section className="cv-hero">
+          <div className="cv-sun" aria-hidden />
+          <Bunting />
+          <p className="cv-eyebrow">ইউনিয়ন পরিষদ নির্বাচন {date && <b>{date}</b>}</p>
+          <p className="cv-slogan">{c.slogan}</p>
+          <div className="cv-stage">
+            <Flag className="l" /><Flag className="r" />
+            <div className="cv-photo"><img src={c.photo} alt={c.name} /></div>
+            <Crowd marka={c.markaImage} />
           </div>
-          <div className="poster-band">
-            <div className="poster-name">
-              <div>
-                <h1>{c.name}</h1>
-                <p className="poster-post">{c.post}</p>
-                <p className="poster-place">{c.ward}, {c.union}</p>
-              </div>
-              <div className="vote-for phone-only">
-                <img src={c.markaImage} alt="" />
-                <div><small>ভোট দিন</small><b>{c.marka}</b><small>মার্কায়</small></div>
-              </div>
-              <div className="hero-cta">
-                {c.slipEnabled
-                  ? <a href="/slip" className="btn-light"><Search size={20} /> ভোটার স্লিপ খুঁজুন</a>
-                  : <a href="/about" className="btn-light"><User size={20} /> প্রার্থী পরিচিতি</a>}
-                {c.phone && <a href={`tel:${c.phone}`} className="btn-glass"><Phone size={20} /> কল করুন</a>}
-              </div>
-            </div>
+          <div className="cv-ribbon"><h1>{c.name}</h1></div>
+          <div className="cv-who"><p>{c.post}</p><span>{c.ward}, {c.union}</span></div>
+          <div className="cv-ballot">
+            <img src={c.markaImage} alt={c.marka} />
+            <div><small>আপনার মূল্যবান ভোট দিন</small><b>{c.marka}</b><em>মার্কায়</em></div>
+            <svg viewBox="0 0 100 100" className="cv-tick" aria-hidden><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="7" /><path d="M27 52L44 69L76 32" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </div>
+          <div className="cv-cta">
+            {c.slipEnabled
+              ? <a href="/slip" className="btn-light"><Search size={20} /> ভোটার স্লিপ খুঁজুন</a>
+              : <a href="/about" className="btn-light"><User size={20} /> প্রার্থী পরিচিতি</a>}
+            {c.phone && <a href={`tel:${c.phone}`} className="btn-glass"><Phone size={20} /> কল করুন</a>}
           </div>
         </section>
+        <div className="cv-ticker" aria-hidden><div>{Array.from({ length: 10 }, (_, i) => <span key={i}>{c.marka} মার্কায় ভোট দিন <i>★</i> {c.name} <i>★</i></span>)}</div></div>
 
-        <section className="cd-wrap">
-          <p className="cd-title"><Clock size={18} /> ভোটের বাকি</p>
+        <section className="cv-count">
+          <h2>ভোটের আর বাকি</h2>
           <Countdown target={c.electionDate} />
-          <p className="slogan">“{c.slogan}”</p>
         </section>
 
-        <section className="section first">
-          <a href="/about" className="about-teaser">
-            <img src={c.photo} alt="" />
-            <div>
-              <span className="kicker">প্রার্থী পরিচিতি</span>
-              <b>{c.name}</b>
-              {(c.political ?? []).filter((p) => p.current).map((p) => <small key={p.role}>{p.role}{p.org ? `, ${p.org}` : ""}</small>)}
-              <em>ব্যক্তিগত ও রাজনৈতিক পরিচিতি দেখুন →</em>
-            </div>
-          </a>
-        </section>
-
-        <section className="section" id="promises">
-          <a href="/manifesto" className="mf-teaser">
-            <span className="kicker light">নির্বাচনী অঙ্গীকারনামা</span>
-            <b>{manifesto.tagline}</b>
-            <p>{toBn(manifesto.sections.length)}টি বিষয়ে {toBn(manifesto.sections.reduce((a, x) => a + x.items.length, 0))}টি অঙ্গীকার</p>
-            <div className="mf-teaser-grid">
-              {manifesto.sections.slice(0, 6).map((x) => <span key={x.title}>{x.title}</span>)}
-            </div>
-            <em>পুরো অঙ্গীকারনামা পড়ুন →</em>
-          </a>
+        <section className="section cv-pledge" id="promises">
+          <div className="section-head"><h2>আমার অঙ্গীকার</h2></div>
+          <ul>
+            {manifesto.sections.slice(0, 6).map((x, i) => <li key={x.title}><a href={`/manifesto#mf-${i + 1}`}><Check size={20} /><span><b>{x.title}</b>{x.items[0]}</span></a></li>)}
+          </ul>
+          <a href="/manifesto" className="btn-primary">পুরো অঙ্গীকারনামা পড়ুন</a>
         </section>
 
         <section className="section" id="center">
@@ -150,6 +127,7 @@ export default async function Home() {
 
         <section className="section">
           <div className="final-cta">
+            <Bunting />
             <img src={c.markaImage} alt="" />
             <h3>{c.marka} মার্কায় ভোট দিয়ে<br />{c.name}-কে জয়যুক্ত করুন</h3>
             <ShareSite text={shareText} className="btn-light" label="বন্ধুদের সাথে শেয়ার করুন" />
