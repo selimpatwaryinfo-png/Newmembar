@@ -1,10 +1,10 @@
-// ===== প্রার্থীর তথ্য: শুধু এই ফাইলটা বদলালেই পুরো সাইট আপডেট হবে =====
+// ===== প্রার্থীর তথ্য: অ্যাডমিন প্যানেলে কিছু সেভ করা না থাকলে এগুলো দেখায় =====
 export const candidate = {
-  name: "প্রার্থীর নাম",
+  name: "মোঃ মাসুম বিল্লাল",
   post: "সাধারণ সদস্য (মেম্বার) পদপ্রার্থী",
-  ward: "০ নং ওয়ার্ড",
-  union: "ইউনিয়ন পরিষদের নাম",
-  upazila: "উপজেলা, জেলা",
+  ward: "২ নং ওয়ার্ড",
+  union: "৪ নং আমড়াতলী ইউনিয়ন পরিষদ",
+  upazila: "কুমিল্লা আদর্শ সদর, কুমিল্লা",
   marka: "মার্কার নাম",            // যেমন: "তালা", "মোরগ"
   markaImage: "/marka.svg",       // public/ ফোল্ডারে মার্কার ছবি রাখুন
   photo: "/candidate.jpg",        // public/ ফোল্ডারে প্রার্থীর ছবি রাখুন
@@ -16,29 +16,30 @@ export const candidate = {
   voterArea: "",
   pollingCenter: "ভোটকেন্দ্রের নাম",
   pollingCenterMap: "",           // গুগল ম্যাপ লিংক (ঐচ্ছিক)
-  phone: "",                      // যেমন: "01XXXXXXXXX"
+  phone: "01781345961",
   whatsapp: "",                   // যেমন: "8801XXXXXXXXX"
   facebook: "",                   // ফেসবুক পেজ লিংক (ঐচ্ছিক)
-  profession: "",                 // যেমন: "ব্যবসায়ী ও সমাজসেবক"
-  education: "",                  // যেমন: "স্নাতক"
+  profession: "ব্যবসায়ী",
+  education: "এসএসসি",
   bio: "",                        // প্রার্থী পরিচিতি (কয়েক লাইন)
   // ব্যক্তিগত পরিচিতি
-  father: "",
-  mother: "",
-  village: "",
-  postOffice: "",
-  thana: "",
-  district: "",
-  dob: "",
-  religion: "",
+  father: "মোঃ শাহ আলম",
+  mother: "রেহেনা বেগম",
+  village: "যশপুর",
+  postOffice: "শিমপুর",
+  thana: "কুমিল্লা আদর্শ সদর",
+  district: "কুমিল্লা",
+  division: "চট্টগ্রাম",
+  dob: "২০ জুন ১৯৮১",
+  religion: "ইসলাম",
   nationality: "",
   // রাজনৈতিক পরিচিতি (উপরে পুরনো, নিচে বর্তমান)
   political: [] as { role: string; org: string; period: string; current: boolean }[],
   gallery: [] as { url: string; caption: string }[],
   // ইংরেজি সংস্করণ (ঐচ্ছিক; খালি থাকলে ইংরেজিতেও বাংলাটাই দেখায়)
   en: {
-    name: "", post: "", ward: "", union: "", upazila: "", marka: "", slogan: "",
-    profession: "", education: "", father: "", mother: "", dob: "", religion: "", village: "", postOffice: "", thana: "", district: "", nationality: "",
+    name: "Md. Masum Billal", post: "", ward: "Ward No. 2", union: "No. 4 Amratoli Union Parishad", upazila: "Cumilla Adarsha Sadar, Cumilla", marka: "", slogan: "",
+    profession: "Businessman", education: "SSC", father: "Md. Shah Alam", mother: "Rehena Begum", dob: "20 June 1981", religion: "Islam", village: "Jashpur", postOffice: "Shimpur", thana: "Cumilla Adarsha Sadar", district: "Cumilla", division: "Chattogram", nationality: "",
     pollingCenter: "", bio: "",
     political: "",      // প্রতি লাইনে: Role | Organisation | Period
     manifestoText: "",

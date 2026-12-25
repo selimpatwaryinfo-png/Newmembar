@@ -4,14 +4,26 @@ import { supabase } from "./supabase";
 export type Settings = typeof candidate;
 export const defaultSettings: Settings = candidate;
 
+// টেমপ্লেটের নমুনা লেখা: ডাটাবেসে এগুলো থেকে গেলে ধরা হয় ঘরটা পূরণ করা হয়নি
+const PLACEHOLDERS: Partial<Record<keyof Settings, string>> = {
+  name: "প্রার্থীর নাম", ward: "০ নং ওয়ার্ড", union: "ইউনিয়ন পরিষদের নাম", upazila: "উপজেলা, জেলা",
+};
+
 export function mergeSettings(data: unknown): Settings {
   const d = (data && typeof data === "object" ? data : {}) as Partial<Settings>;
   const out = { ...defaultSettings } as Record<string, unknown>;
   for (const [k, v] of Object.entries(d)) {
-    if (!(k in defaultSettings)) continue;
+    if (!(k in defaultSettings) || k === "en") continue;
+    if (v === PLACEHOLDERS[k as keyof Settings]) continue;
     if (Array.isArray(v) ? v.length > 0 : v !== null && v !== undefined && v !== "") out[k] = v;
   }
-  out.en = { ...defaultSettings.en, ...(d.en ?? {}) };
+  // বাংলা লেখাটা বদলানো হলে তার পুরনো ইংরেজি আর দেখাই না
+  const en = { ...defaultSettings.en };
+  for (const k of Object.keys(en) as (keyof Settings["en"])[]) {
+    const own = d.en?.[k];
+    en[k] = own || (JSON.stringify(out[k]) === JSON.stringify(defaultSettings[k]) ? en[k] : "");
+  }
+  out.en = en;
   return out as Settings;
 }
 

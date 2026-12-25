@@ -32,8 +32,9 @@ const GROUPS: { id: string; title: string; sub: string; icon: React.ReactNode; f
     { key: "religion", label: "ধর্ম" },
     { key: "village", label: "গ্রাম" },
     { key: "postOffice", label: "পোস্ট অফিস" },
-    { key: "thana", label: "থানা" },
+    { key: "thana", label: "উপজেলা/থানা" },
     { key: "district", label: "জেলা" },
+    { key: "division", label: "বিভাগ" },
     { key: "nationality", label: "জাতীয়তা" },
   ] },
   { id: "vote", title: "ভোট ও কেন্দ্র", sub: "নির্বাচনের তারিখ, ভোটকেন্দ্র, এলাকা", icon: <MapPin size={20} />, fields: [
