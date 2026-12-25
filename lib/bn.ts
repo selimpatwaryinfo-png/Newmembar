@@ -6,6 +6,8 @@ export function bnDate(iso: string | null) {
   const [y, m, d] = iso.split("-");
   return toBn(`${d}/${m}/${y}`);
 }
+export const areaLabel = (v: { area?: string | null; area_no?: string | null }) =>
+  v.area ? (v.area_no ? `${v.area} (${v.area_no})` : v.area) : "";
 export type Voter = {
   gender: "male" | "female";
   sl: string;
@@ -16,4 +18,7 @@ export type Voter = {
   mother: string | null;
   dob: string | null;
   address: string | null;
+  // একই ওয়ার্ডে একাধিক ভোটার এলাকা থাকলে সিরিয়াল এলাকাভেদে আবার ১ থেকে শুরু হয়
+  area?: string | null;
+  area_no?: string | null;
 };

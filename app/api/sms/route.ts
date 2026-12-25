@@ -49,6 +49,7 @@ export async function POST(req: Request) {
     "ভোটার স্লিপ",
     `নাম: ${v.name}`,
     `সিরিয়াল: ${v.sl} (${gender})`,
+    ...(v.area ? [`এলাকা: ${v.area}`] : []),
     `কেন্দ্র: ${s.pollingCenter}`,
     hasMarka ? `${s.marka} মার্কায় ভোট দিন - ${s.name}` : `${s.name}-কে ভোট দিন`,
   ].join("\n");

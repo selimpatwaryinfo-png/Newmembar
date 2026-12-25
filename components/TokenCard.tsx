@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import type { Settings } from "@/lib/settings";
-import { bnDate, type Voter } from "@/lib/bn";
+import { areaLabel, bnDate, type Voter } from "@/lib/bn";
 import { Chat, Download, Share } from "./Icons";
 import { useLang } from "./LangProvider";
 
@@ -64,7 +64,7 @@ export default function TokenCard({ voter, s: c }: { voter: Voter; s: Settings }
     return toPng(node, opt);
   }
 
-  const fileName = () => `voter-slip-${voter.sl}${kind === "pos" ? "-pos" : ""}.png`;
+  const fileName = () => `voter-slip-${voter.area_no ? `${voter.area_no}-` : ""}${voter.sl}${kind === "pos" ? "-pos" : ""}.png`;
 
   async function download() {
     setBusy(true);
@@ -190,6 +190,7 @@ function Poster({ v, c, gender }: P) {
           <div><dt>মাতা</dt><dd>{v.mother}</dd></div>
           <div><dt>জন্মতারিখ</dt><dd>{bnDate(v.dob)}</dd></div>
           <div><dt>ভোটার নং</dt><dd>{v.voter_no}</dd></div>
+          {v.area && <div className="full"><dt>ভোটার এলাকা</dt><dd>{areaLabel(v)}</dd></div>}
           <div className="full"><dt>ভোটকেন্দ্র</dt><dd>{c.pollingCenter}</dd></div>
         </dl>
       </div>
@@ -219,7 +220,7 @@ function PosSlip({ v, c, gender }: P) {
           <div><small>জন্ম তারিখ</small><b>{bnDate(v.dob)}</b></div>
           <div><small>ভোটার নং</small><b>{v.voter_no}</b></div>
           <div><small>বুথ</small><b>{gender}</b></div>
-          <div><small>এলাকা</small><b>{c.voterArea}</b></div>
+          <div><small>এলাকা</small><b>{areaLabel(v) || c.voterArea}</b></div>
           <div className="full"><small>ভোটকেন্দ্র</small><b>{c.pollingCenter}</b></div>
         </div>
         <div className="ps-ft">{voteBn(c)}</div>

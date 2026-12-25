@@ -16,7 +16,9 @@ create table if not exists public.voters (
   dob         date,
   address     text,
   page        int,
-  unique (gender, sl_num)
+  area        text not null default '',    -- ভোটার এলাকার নাম
+  area_no     text not null default '',    -- ভোটার এলাকার নম্বর (বাংলা অংক)
+  constraint voters_area_gender_sl_key unique (area_no, gender, sl_num)
 );
 
 create index if not exists voters_name_trgm on public.voters using gin (name gin_trgm_ops);
@@ -42,7 +44,7 @@ create or replace function public.search_voters(
 )
 returns table (
   gender text, sl text, status text, name text, voter_no text,
-  father text, mother text, dob date, address text
+  father text, mother text, dob date, address text, area text, area_no text
 )
 language plpgsql stable security definer set search_path = public as $$
 declare
@@ -56,13 +58,13 @@ begin
   end if;
   -- শুধু জন্মতারিখ দিলে অনেকে চলে আসতে পারে, তাই তখনো ১০টার বেশি দেয় না
   return query
-    select v.gender, v.sl, v.status, v.name, v.voter_no, v.father, v.mother, v.dob, v.address
+    select v.gender, v.sl, v.status, v.name, v.voter_no, v.father, v.mother, v.dob, v.address, v.area, v.area_no
     from public.voters v
     where v.status = 'active'
       and (v_name is null or v.name ilike '%' || v_name || '%')
       and (p_dob is null or v.dob = p_dob)
       and (v_no is null or v.voter_no_en = v_no)
-    order by v.gender, v.sl_num
+    order by v.gender, v.area_no, v.sl_num
     limit 10;
 end $$;
 

@@ -15,6 +15,7 @@
    - `supabase/03_admin.sql` — **আগে শেষ লাইনে `YOUR_EMAIL@gmail.com` মুছে নিজের এডমিন ইমেইল দিন**
    - `supabase/05_forms.sql`, `supabase/06_request_photos.sql`
    - `supabase/08_admin_slips.sql` (এডমিন থেকে সব ভোটারের স্লিপ PDF)
+   - `supabase/09_voter_areas.sql` শুধু আগে থেকে চালু পুরনো সাইটে লাগবে (একাধিক ভোটার এলাকার জন্য)
    - `supabase/07_sms.sql` (শুধু SMS চালু করতে চাইলে)
 3. Authentication → Users → Add user → Create new user: সেই এডমিন ইমেইল + পাসওয়ার্ড, "Auto Confirm User" চালু রাখুন।
 4. Project Settings → API (বা Data API) থেকে **Project URL** আর **anon / publishable key** কপি করে রাখুন।
@@ -41,6 +42,7 @@
 ## ভোটার তালিকা
 ভোটার স্লিপ খোঁজার জন্য প্রার্থীর ওয়ার্ডের নির্বাচন কমিশনের ভোটার তালিকা (PDF) থেকে বানানো `02_data_*.sql` লাগবে।
 এটা এডমিন প্যানেল থেকে দেওয়া যায় না। নতুন এলাকার PDF পেলে সেখান থেকে SQL বানিয়ে নিতে হবে।
+ওয়ার্ডে একাধিক ভোটার এলাকা থাকলে প্রতিটার নাম `area` আর নম্বর `area_no` ঘরে দিতে হবে, কারণ সিরিয়াল এলাকাভেদে আবার ১ থেকে শুরু হয়।
 ভোটার ডেটা কখনো GitHub-এ রাখবেন না (`.gitignore`-এ বাদ দেওয়া আছে)।
 
 ## SMS (ঐচ্ছিক)

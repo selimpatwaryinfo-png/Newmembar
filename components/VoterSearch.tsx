@@ -125,12 +125,13 @@ export default function VoterSearch({ s }: { s: Settings }) {
               <b>{t(`${n(results.length)} জন`, n(results.length))}</b> {t("পাওয়া গেছে", "found")}{results.length === 10 ? t(" · আরও নির্দিষ্ট করতে জন্মতারিখ দিন", " · add the date of birth to narrow it down") : ""}
             </p>
             {results.map((v) => (
-              <button key={v.gender + v.sl} className="result-item" onClick={() => setSelected(v)}>
+              <button key={v.gender + (v.area_no ?? "") + v.sl} className="result-item" onClick={() => setSelected(v)}>
                 <span className={`avatar ${v.gender}`}>{v.name.replace(/^(মোঃ|মোসাঃ|মোছাঃ|মোসাম্মৎ|মোছাম্মৎ)\s*/, "").charAt(0)}</span>
                 <span className="ri-text">
                   <b>{v.name}</b>
                   <span>{t("পিতা", "Father")}: {v.father}</span>
                   <span>{t("জন্ম", "Born")}: {n(bnDate(v.dob))} · {t("সিরিয়াল", "Serial")} {n(v.sl)}</span>
+                  {v.area && <span>{t("ভোটার এলাকা", "Voter area")}: {v.area}</span>}
                 </span>
                 <ChevronRight size={20} className="ri-arrow" />
               </button>

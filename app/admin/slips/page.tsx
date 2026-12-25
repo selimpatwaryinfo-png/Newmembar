@@ -4,7 +4,7 @@ import { getAdminClient } from "@/lib/supabase";
 import { mergeSettings, type Settings } from "@/lib/settings";
 import { bnDate, toBn } from "@/lib/bn";
 
-type Row = { sl: string; sl_num: number; name: string; voter_no: string | null; father: string | null; mother: string | null; dob: string | null; address: string | null };
+type Row = { sl: string; sl_num: number; name: string; voter_no: string | null; father: string | null; mother: string | null; dob: string | null; address: string | null; area?: string | null; area_no?: string | null };
 const PER_PAGE = 8;
 const shortAddr = (a: string | null) => (a ?? "").split(",").slice(0, 2).map((x) => x.trim()).join(", ");
 const realMarka = (m: string) => (m && m !== "মার্কার নাম" ? m : "");
@@ -104,7 +104,7 @@ export default function AdminSlips() {
       {s && pages.map((pg, i) => (
         <section className="bs-page" key={i}>
           {pg.map((v) => (
-            <div className="bs-slip" key={v.sl_num}>
+            <div className="bs-slip" key={`${v.area_no ?? ""}-${v.sl_num}`}>
               <div className="bs-card">
                 <div className="bs-allah">আল্লাহ সর্বশক্তিমান</div>
                 <div className="bs-photo">{photoG && <img src={photoG} alt="" />}</div>
@@ -121,7 +121,7 @@ export default function AdminSlips() {
                 </div>
                 <div className="bs-info">
                   <div className="bs-rows">
-                    <div className="bs-center">ভোটকেন্দ্র: {center ? <b>{center}</b> : <span className="line" />}</div>
+                    <div className="bs-center">{v.area && <>এলাকা: <b>{v.area}</b> · </>}ভোটকেন্দ্র: {center ? <b>{center}</b> : <span className="line" />}</div>
                     <div className="bs-nm"><b>{pad(v.sl)}. নাম:</b> {v.name}</div>
                     <div><b>ভোটার নং:</b> <b>{v.voter_no}</b></div>
                     <div><b>{gender === "male" ? "পিতা" : "পিতা/স্বামী"}:</b> {v.father}</div>
