@@ -9,8 +9,7 @@ type Props = { name: string; ward: string; marka: string; markaImage: string; sl
 
 export default function TopBar({ name, ward, marka, markaImage, slip }: Props) {
   const { lang, t, setLang } = useLang();
-  const path = usePathname();
-  const home = path === "/";
+  const home = usePathname() === "/";
   return (
     <header className="topbar">
       <div className="topbar-in">
@@ -23,7 +22,7 @@ export default function TopBar({ name, ward, marka, markaImage, slip }: Props) {
           </div>
         </Link>
         <div className="topbar-act">
-          {slip && path !== "/slip" && <Link href="/slip" className="pill">{t("ভোটার স্লিপ", "Voter slip")}</Link>}
+          {slip && <Link href="/slip" className="pill">{t("ভোটার স্লিপ", "Voter slip")}</Link>}
           <button type="button" className="lang-btn" onClick={() => setLang(lang === "en" ? "bn" : "en")} aria-label={t("Switch to English", "বাংলায় দেখুন")}>{t("EN", "বাংলা")}</button>
         </div>
       </div>

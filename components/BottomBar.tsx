@@ -45,16 +45,16 @@ export default function BottomBar({ slip, marka, markaImage, phone, whatsapp, fa
   return (
     <>
       <nav className="bottom-bar">
-        <Link href="/" className={active("/")}><Home size={21} /><span>{t("হোম", "Home")}</span></Link>
+        <Link href="/" className={active("/")}><Home size={25} /><span>{t("হোম", "Home")}</span></Link>
         {slip
-          ? <Link href="/slip" className={active("/slip")}><Search size={21} /><span>{t("স্লিপ", "Slip")}</span></Link>
-          : <Link href="/about" className={active("/about")}><User size={21} /><span>{t("পরিচিতি", "About")}</span></Link>}
+          ? <Link href="/slip" className={active("/slip")}><Search size={25} /><span>{t("স্লিপ", "Slip")}</span></Link>
+          : <Link href="/about" className={active("/about")}><User size={25} /><span>{t("পরিচিতি", "About")}</span></Link>}
         <Link href="/frame" className="bb-marka" aria-label={markaLabel(t, marka, t("প্রোফাইল ফ্রেম", "Profile frame"))}>
           <span className="bb-marka-img"><img src={markaImage} alt="" /></span>
           <span>{marka || t("ফ্রেম", "Frame")}</span>
         </Link>
-        <Link href="/#center"><MapPin size={21} /><span>{t("কেন্দ্র", "Centre")}</span></Link>
-        <button type="button" onClick={() => setOpen(true)} className={open ? "on" : ""}><Grid size={21} /><span>{t("আরও", "More")}</span></button>
+        <Link href="/#center"><MapPin size={25} /><span>{t("কেন্দ্র", "Centre")}</span></Link>
+        <button type="button" onClick={() => setOpen(true)} className={open ? "on" : ""}><Grid size={25} /><span>{t("আরও", "More")}</span></button>
       </nav>
 
       {open && (
