@@ -54,6 +54,9 @@ main { max-width: 600px; margin: 0 auto; padding-bottom: 96px; }
 .btn-light, .btn-glass { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 16px; padding: 13px 16px; border-radius: var(--r-md); border: 0; cursor: pointer; transition: transform .15s; }
 .btn-light { background: #fff; color: var(--em-900); box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); }
 .btn-glass { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25); }
+.hero-cta a { min-height: 48px; padding: 8px 10px; font-size: 15.5px; white-space: nowrap; }
+.hero-cta svg { flex-shrink: 0; }
+@media (max-width: 370px) { .hero-cta a { gap: 6px; padding: 8px 6px; font-size: 14px; } }
 .btn-light:active, .btn-glass:active, .btn-primary:active, .btn-soft:active { transform: scale(.98); }
 .cd-wrap { margin-top: 22px; }
 .cd-title { display: flex; align-items: center; gap: 6px; justify-content: center; margin: 0 0 8px; font-size: 13px; color: var(--em-100); }
