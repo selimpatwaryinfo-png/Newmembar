@@ -16,10 +16,10 @@ h1, h2, h3, .display { font-family: var(--font-display), var(--font-body), sans-
 a { color: var(--em-700); }
 img { max-width: 100%; display: block; }
 button { font: inherit; }
-main { max-width: 600px; margin: 0 auto; padding-bottom: 32px; }
+main { max-width: 600px; margin: 0 auto; padding-bottom: 96px; }
 
 /* ---------- টপবার ---------- */
-.topbar { position: sticky; top: 0; z-index: 30; background: rgba(2,44,34,.95); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid rgba(255,255,255,.08); }
+.topbar { position: sticky; top: 0; z-index: 50; background: rgba(2,44,34,.95); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid rgba(255,255,255,.08); }
 .topbar-in { max-width: 600px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; min-width: 0; }
 .brand img { width: 36px; height: 36px; border-radius: 50%; background: #fff; object-fit: contain; padding: 3px; flex-shrink: 0; }
@@ -176,6 +176,9 @@ main { max-width: 600px; margin: 0 auto; padding-bottom: 32px; }
 .fb { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 600; text-decoration: none; color: #1877f2; }
 
 /* ---------- নিচের বার ---------- */
+.bottom-bar { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100% - 20px); max-width: 580px; display: flex; gap: 4px; padding: 6px; border-radius: 22px; background: rgba(255,255,255,.88); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border: 1px solid rgba(226,232,240,.9); box-shadow: 0 12px 32px -12px rgba(15,23,42,.35); }
+.bottom-bar a, .bottom-bar button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; border: 0; background: none; border-radius: 16px; color: var(--ink-2); text-decoration: none; font-size: 11.5px; font-weight: 600; cursor: pointer; min-width: 0; }
+.bottom-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
 @media (min-width: 560px) {
   .hero { padding-top: 32px; }
@@ -246,14 +249,31 @@ main { max-width: 600px; margin: 0 auto; padding-bottom: 32px; }
 .hero { padding-bottom: 30px; }
 
 /* নিচের বার: মার্কা বোতাম আর অ্যাক্টিভ */
+.bottom-bar { align-items: flex-end; }
+.bottom-bar a.on, .bottom-bar button.on { color: var(--em-700); background: var(--em-50); }
+.bottom-bar .bb-marka { flex: 1.2; position: relative; color: var(--em-800); padding-top: 0; }
+.bb-marka-img { display: grid !important; place-items: center; width: 56px; height: 56px; margin-top: -26px; border-radius: 50%; background: linear-gradient(135deg, var(--em-500), var(--em-800)); padding: 4px; box-shadow: 0 10px 22px -8px var(--em-700); border: 3px solid #fff; max-width: none !important; }
+.bb-marka-img img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; background: #fff; padding: 4px; }
+.bottom-bar .bb-marka > span:last-child { font-weight: 700; }
 
 /* আরও মেনু */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(2,6,23,.45); backdrop-filter: blur(2px); display: flex; align-items: flex-end; justify-content: center; animation: fade .2s ease; }
+.sheet { width: 100%; max-width: 600px; background: #fff; border-radius: 28px 28px 0 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom)); animation: sheetUp .28s cubic-bezier(.2,.8,.2,1); max-height: 85vh; overflow-y: auto; }
+.sheet-handle { width: 44px; height: 5px; border-radius: 99px; background: #cbd5e1; margin: 4px auto 10px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sheet-head b { font-family: var(--font-display), sans-serif; font-size: 20px; }
+.sheet-head button { border: 0; background: #f1f5f9; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--ink-2); }
+.sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sheet-item { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 12px 4px; border-radius: 18px; background: #f8fafc; border: 1px solid #eef2f6; text-decoration: none; color: var(--ink-2); font-size: 13px; font-weight: 600; text-align: center; line-height: 1.3; cursor: pointer; }
+.sheet-item:active { transform: scale(.97); }
+.sheet-ic { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; color: #fff; }
 .t1 { background: linear-gradient(135deg, #10b981, #047857); } .t2 { background: linear-gradient(135deg, #4ade80, #16a34a); }
 .t3 { background: linear-gradient(135deg, #38bdf8, #0284c7); } .t4 { background: linear-gradient(135deg, #fbbf24, #d97706); }
 .t5 { background: linear-gradient(135deg, #a78bfa, #7c3aed); } .t6 { background: linear-gradient(135deg, #60a5fa, #1d4ed8); }
 .t7 { background: linear-gradient(135deg, #f472b6, #db2777); } .t8 { background: linear-gradient(135deg, #fb7185, #e11d48); }
 .t9 { background: linear-gradient(135deg, #2dd4bf, #0f766e); } .t10 { background: linear-gradient(135deg, #fb923c, #c2410c); }
 @keyframes fade { from { opacity: 0; } }
+@keyframes sheetUp { from { transform: translateY(100%); } }
 
 /* পরিচিতি */
 .about-hero { color: #fff; text-align: center; padding: 28px 18px 30px; border-radius: 0 0 36px 36px; background: radial-gradient(120% 80% at 100% 0%, #0d9488 0%, transparent 55%), linear-gradient(160deg, #064e3b 0%, #022c22 100%); }
@@ -689,7 +709,7 @@ main { max-width: 600px; margin: 0 auto; padding-bottom: 32px; }
 @media screen and (max-width: 840px) { .bs-page { zoom: .45; } }
 @page bs { size: A4; margin: 0; }
 @media print {
-  .no-print, .topbar { display: none !important; }
+  .no-print, .topbar, .bottom-bar { display: none !important; }
   .bs-root, .bs-root * { visibility: visible !important; }
   .bs-root { background: #fff; padding: 0; min-height: 0; }
   .bs-page { page: bs; margin: 0; box-shadow: none; zoom: 1 !important; page-break-after: always; break-after: page; }
@@ -697,7 +717,7 @@ main { max-width: 600px; margin: 0 auto; padding-bottom: 32px; }
 }
 
 /* ডেভেলপার পরিচিতি */
-.dev-credit { max-width: 600px; margin: 0 auto; padding: 14px 16px 28px; text-align: center; border-top: 1px dashed var(--line); }
+.dev-credit { max-width: 600px; margin: -72px auto 0; padding: 14px 16px 100px; text-align: center; border-top: 1px dashed var(--line); }
 .dev-credit p { margin: 0; }
 .dev-title { font-size: 12.5px; color: var(--muted); }
 .dev-name { font-size: 15px; font-weight: 700; color: var(--ink-2); margin-top: 1px !important; }
