@@ -218,36 +218,19 @@ main { max-width: 600px; margin: 0 auto; padding-bottom: 96px; }
 .brand { text-decoration: none; }
 .brand > div { min-width: 0; }
 
-/* উপরের কোণের মেনু */
+/* উপরের কোণের বোতাম: ভোটার স্লিপ ও ভাষা */
 .topbar-act { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .topbar .pill { display: inline-flex; align-items: center; min-height: 42px; }
-.menu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--gold); color: var(--em-950); font-weight: 700; font-size: 15px; cursor: pointer; white-space: nowrap; }
 .brand small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lang-btn { min-width: 46px; min-height: 42px; padding: 0 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
-.menu-lang { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 14px 14px 0; padding: 4px; border-radius: 14px; background: #f1f5f9; }
-.menu-lang button { padding: 10px; border: 0; border-radius: 11px; background: none; color: var(--muted); font-weight: 700; font-size: 15px; cursor: pointer; }
-.menu-lang button.on { color: #fff; background: var(--em-700); }
-.menu-lines { display: grid; gap: 4px; }
-.menu-lines i { display: block; width: 18px; height: 2.5px; border-radius: 2px; background: currentColor; }
-.menu-backdrop { position: absolute; left: 0; right: 0; top: 100%; height: 100dvh; background: rgba(2,6,23,.5); animation: fade .2s ease; }
-.menu-panel { max-width: 600px; max-height: calc(100dvh - 66px); margin: 0 auto; overflow-y: auto; background: #fff; border-radius: 0 0 26px 26px; box-shadow: var(--shadow-lg); animation: menuDown .2s ease; }
-.menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 14px 14px 18px; }
-.menu-item { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 16px; background: #f8fafc; color: var(--ink-2); font-size: 14.5px; font-weight: 600; line-height: 1.3; text-align: left; text-decoration: none; cursor: pointer; }
-.menu-ic { width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; color: var(--em-700); background: var(--em-100); }
-.menu-item.on { border-color: var(--em-500); color: var(--em-800); background: var(--em-50); }
-.menu-item.on .menu-ic { color: #fff; background: var(--em-700); }
-@keyframes menuDown { from { opacity: 0; transform: translateY(-10px); } }
 @media (max-width: 600px) {
   .topbar-in { gap: 8px; padding: 10px 14px; }
   .topbar-act { gap: 6px; }
   .topbar .pill { padding: 7px 12px; }
-  .menu-btn { width: 44px; padding: 0; }
-  .menu-btn > span:last-child { display: none; }
   .brand { gap: 8px; }
-  .brand.inner > div { display: none; }
 }
 @media (max-width: 370px) {
-  .brand > div { display: none; }
+  .brand.inner > div { display: none; }
 }
 .slip-hero { color: #fff; text-align: center; padding: 26px 18px 84px; border-radius: 0 0 36px 36px; background: radial-gradient(120% 80% at 100% 0%, #0d9488 0%, transparent 55%), linear-gradient(160deg, #064e3b 0%, #022c22 100%); }
 .slip-hero .icon-bubble { margin: 0 auto 10px; background: rgba(255,255,255,.14); box-shadow: none; border: 1px solid rgba(255,255,255,.2); }
