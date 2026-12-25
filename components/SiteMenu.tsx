@@ -51,7 +51,7 @@ export default function SiteMenu({ slip, marka, phone, whatsapp, facebook, name 
 
   return (
     <>
-      <button type="button" className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="site-menu">
+      <button type="button" className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="site-menu" aria-label={open ? t("মেনু বন্ধ করুন", "Close menu") : t("মেনু", "Menu")}>
         {open ? <X size={22} /> : <span className="menu-lines" aria-hidden><i /><i /><i /></span>}
         <span>{open ? t("বন্ধ", "Close") : t("মেনু", "Menu")}</span>
       </button>

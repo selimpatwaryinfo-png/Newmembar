@@ -226,7 +226,18 @@ main { max-width: 600px; margin: 0 auto; padding-bottom: 32px; }
 .menu-item.on { border-color: var(--em-500); color: var(--em-800); background: var(--em-50); }
 .menu-item.on .menu-ic { color: #fff; background: var(--em-700); }
 @keyframes menuDown { from { opacity: 0; transform: translateY(-10px); } }
-@media (max-width: 600px) { .topbar .pill { display: none; } }
+@media (max-width: 600px) {
+  .topbar-in { gap: 8px; padding: 10px 14px; }
+  .topbar-act { gap: 6px; }
+  .topbar .pill { padding: 7px 12px; }
+  .menu-btn { width: 44px; padding: 0; }
+  .menu-btn > span:last-child { display: none; }
+  .brand { gap: 8px; }
+  .brand.inner > div { display: none; }
+}
+@media (max-width: 370px) {
+  .brand > div { display: none; }
+}
 .slip-hero { color: #fff; text-align: center; padding: 26px 18px 84px; border-radius: 0 0 36px 36px; background: radial-gradient(120% 80% at 100% 0%, #0d9488 0%, transparent 55%), linear-gradient(160deg, #064e3b 0%, #022c22 100%); }
 .slip-hero .icon-bubble { margin: 0 auto 10px; background: rgba(255,255,255,.14); box-shadow: none; border: 1px solid rgba(255,255,255,.2); }
 .slip-hero h1 { margin: 0; font-size: 30px; line-height: 1.2; }
