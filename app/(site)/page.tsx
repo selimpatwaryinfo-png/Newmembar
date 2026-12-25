@@ -1,7 +1,7 @@
 import { getSite } from "@/lib/site";
 import Countdown from "@/components/Countdown";
 import ShareSite from "@/components/ShareSite";
-import { AlertTriangle, Calendar, Card, Clock, Facebook, Image as ImageIcon, MapPin, Phone, User, Users } from "@/components/Icons";
+import { AlertTriangle, Calendar, Card, Clock, Facebook, Image as ImageIcon, MapPin, Phone, Search, User, Users } from "@/components/Icons";
 import { longDate } from "@/lib/i18n";
 import { getManifesto } from "@/lib/manifesto";
 
@@ -50,9 +50,9 @@ export default async function Home() {
             <p className="slogan">“{c.slogan}”</p>
 
             <div className="hero-cta">
-              {/* ভোটার স্লিপের বাটন উপরের বারে (TopBar) */}
-              {(!c.slipEnabled || !c.phone) &&
-                <a href="/about" className="btn-light"><User size={20} /> {t("প্রার্থী পরিচিতি", "About the candidate")}</a>}
+              {c.slipEnabled
+                ? <a href="/slip" className="btn-light"><Search size={20} /> {t("ভোটার স্লিপ খুঁজুন", "Find voter slip")}</a>
+                : <a href="/about" className="btn-light"><User size={20} /> {t("প্রার্থী পরিচিতি", "About the candidate")}</a>}
               {c.phone && <a href={`tel:${c.phone}`} className="btn-glass"><Phone size={20} /> {t("কল করুন", "Call")}</a>}
             </div>
 
