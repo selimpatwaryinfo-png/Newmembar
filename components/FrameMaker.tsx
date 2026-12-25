@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Download, Share, Upload } from "./Icons";
-import { drawFrame, hasMarka, SIZE } from "@/lib/frames";
+
+import { framesFor, SIZE } from "@/lib/frames";
 
 const clamp = (v: number) => Math.max(-500, Math.min(500, v));
 
@@ -15,29 +16,33 @@ function loadImage(src: string, cors = false): Promise<HTMLImageElement> {
   });
 }
 
-export default function FrameMaker({ marka, markaImage, name, ward, candidatePhoto, electionDate }: { marka: string; markaImage: string; name: string; ward: string; candidatePhoto: string; electionDate: string; }) {
+export default function FrameMaker({ marka, markaImage, name, ward, union, candidatePhoto, electionDate, pollingCenter }: { marka: string; markaImage: string; name: string; ward: string; union: string; candidatePhoto: string; electionDate: string; pollingCenter: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
   const [zoom, setZoom] = useState(1);
   const [off, setOff] = useState({ x: 0, y: 0 });
   const drag = useRef<{ id: number; x: number; y: number; ox: number; oy: number } | null>(null);
+  const FRAMES = framesFor(marka);
+  const [design, setDesign] = useState(FRAMES[0].id);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
   useEffect(() => {
     draw();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [photo, zoom, off]);
+  }, [photo, zoom, design, off]);
 
   async function draw() {
     const cv = canvasRef.current;
     if (!cv) return;
     const ctx = cv.getContext("2d")!;
     const display = getComputedStyle(document.body).getPropertyValue("--font-display") || "sans-serif";
+    const body = getComputedStyle(document.body).getPropertyValue("--font-body") || "sans-serif";
     await document.fonts.ready;
     const [markaImg, candImg] = await Promise.all([loadImage(markaImage, true).catch(() => null), loadImage(candidatePhoto, true).catch(() => null)]);
     ctx.clearRect(0, 0, SIZE, SIZE);
-    drawFrame(ctx, { photo, zoom, offX: off.x, offY: off.y, marka, markaImg, candImg, name, ward, display, electionDate });
+    const d = FRAMES.find((f) => f.id === design) ?? FRAMES[0];
+    d.draw(ctx, { photo, zoom, offX: off.x, offY: off.y, marka, markaImg, candImg, name, ward, union, display, body, electionDate, pollingCenter });
   }
 
   async function onFile(f: File) {
@@ -74,7 +79,7 @@ export default function FrameMaker({ marka, markaImage, name, ward, candidatePho
       const b = await getBlob();
       if (!b) return setErr("ছবি তৈরি করা যায়নি।");
       const file = new File([b], "profile-frame.png", { type: "image/png" });
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text: hasMarka(marka) ? `আমি ভোট দেব ${marka} মার্কায়` : `আমি ${name}কে সমর্থন করি` });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text: design === "support" ? `আমি ${name}কে সমর্থন করি` : `আমি ভোট দেব ${marka} মার্কায়` });
       else { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = file.name; a.click(); }
     } catch { /* বাতিল */ } finally { setBusy(false); }
   }
@@ -100,6 +105,13 @@ export default function FrameMaker({ marka, markaImage, name, ward, candidatePho
         onPointerUp={() => { drag.current = null; }}
         onPointerCancel={() => { drag.current = null; }}
       />
+      {FRAMES.length > 1 && <div className="frame-designs" role="tablist" aria-label="ফ্রেমের ডিজাইন">
+        {FRAMES.map((f, i) => (
+          <button key={f.id} type="button" role="tab" aria-selected={design === f.id} className={design === f.id ? "on" : ""} onClick={() => setDesign(f.id)}>
+            <i>{["১", "২", "৩", "৪", "৫", "৬"][i]}</i>{f.label}
+          </button>
+        ))}
+      </div>}
       <label className="btn-soft file-pick">
         <Upload size={20} /> {photo ? "অন্য ছবি বাছাই করুন" : "আপনার ছবি বাছাই করুন"}
         <input type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
