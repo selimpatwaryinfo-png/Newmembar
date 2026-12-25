@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Bangla, Hind_Siliguri } from "next/font/google";
+import { Noto_Sans_Bengali } from "next/font/google";
 import { getSettings } from "@/lib/settings";
 import "./globals.css";
 
-// Hind Siliguri: পড়ার লেখা; Anek Bangla: পোস্টারের মতো শিরোনাম
-const font = Hind_Siliguri({ subsets: ["bengali", "latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-body" });
-const display = Anek_Bangla({ subsets: ["bengali", "latin"], weight: ["600", "700", "800"], display: "swap", variable: "--font-display" });
+// Noto Sans Bengali: সরকারি/প্রচলিত বাংলা অক্ষর ও অংকের মতো (১ স্পষ্ট বোঝা যায়)
+const font = Noto_Sans_Bengali({ subsets: ["bengali", "latin"], weight: ["400", "500", "600", "700", "800"], display: "swap", variable: "--font-body" });
+const display = Noto_Sans_Bengali({ subsets: ["bengali", "latin"], weight: ["600", "700", "800"], display: "swap", variable: "--font-display" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const candidate = await getSettings();
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#8f0f16" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#064e3b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
