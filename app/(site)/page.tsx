@@ -3,6 +3,7 @@ import Countdown from "@/components/Countdown";
 import ShareSite from "@/components/ShareSite";
 import { AlertTriangle, Calendar, Card, Clock, Facebook, Image as ImageIcon, MapPin, Phone, Search, User, Users } from "@/components/Icons";
 import { longDate } from "@/lib/i18n";
+import { textEm } from "@/lib/fit";
 import { getManifesto } from "@/lib/manifesto";
 
 export default async function Home() {
@@ -30,8 +31,8 @@ export default async function Home() {
               </div>
               <div className="hero-text">
                 <p className="hero-post">{c.post}</p>
-                <h1>{c.name}</h1>
-                <div className="chips">
+                <h1 style={{ "--em": textEm(c.name) } as React.CSSProperties}>{c.name}</h1>
+                <div className="chips" style={{ "--em": textEm(c.ward) + textEm(c.union) } as React.CSSProperties}>
                   <span>{c.ward}</span>
                   <span>{c.union}</span>
                 </div>
