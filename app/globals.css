@@ -15,6 +15,7 @@ body { font-family: var(--font-body), system-ui, sans-serif; font-size: 16.5px; 
 h1, h2, h3, .display { font-family: var(--font-display), var(--font-body), sans-serif; letter-spacing: -.01em; }
 a { color: var(--em-700); }
 img { max-width: 100%; display: block; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 button { font: inherit; }
 main { max-width: 600px; margin: 0 auto; padding-bottom: 96px; }
 
@@ -43,12 +44,13 @@ main { max-width: 600px; margin: 0 auto; padding-bottom: 96px; }
 .hero-text { flex: 1; min-width: 0; container-type: inline-size; }
 .hero-post { margin: 0; font-size: 13.5px; color: var(--em-100); }
 /* নাম, আর ওয়ার্ড + ইউনিয়ন এক লাইনে রাখতে জায়গা অনুযায়ী ফন্ট ছোট হয় (--em: lib/fit.ts) */
-.hero h1 { margin: 2px 0 10px; font-size: 34px; font-size: clamp(20px, calc(95cqw / var(--em)), 34px); line-height: 1.1; font-weight: 800; }
-.chips { display: flex; flex-wrap: wrap; gap: 4px; font-size: 12.5px; font-size: clamp(9.5px, calc((100cqw - 38px) / var(--em) * 1.04), 12.5px); }
-.chips span { padding: 4px 7px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.14); }
+.hero h1 { margin: 2px 0 10px; white-space: nowrap; font-size: 34px; font-size: clamp(12px, calc(95cqw / var(--em)), 34px); line-height: 1.1; font-weight: 800; }
+.chips { display: flex; gap: .35em; font-size: 12.5px; font-size: clamp(6px, calc(98cqw / (var(--em) + 3.2)), 12.5px); }
+.chips span { flex-shrink: 0; padding: .3em .6em; white-space: nowrap; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.14); }
 .vote-for { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 14px 20px; border-radius: var(--r-lg); background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.06)); border: 1px solid rgba(255,255,255,.2); }
+.vote-for > div { flex: 1; min-width: 0; container-type: inline-size; }
 .vote-for small { font-size: 13px; color: var(--em-100); }
-.vote-for b { display: block; font-family: var(--font-display), sans-serif; font-size: 38px; line-height: 1.05; color: #fff; text-shadow: 0 2px 20px rgba(251,191,36,.35); }
+.vote-for b { display: block; font-family: var(--font-display), sans-serif; white-space: nowrap; font-size: 38px; font-size: clamp(16px, calc(95cqw / var(--em)), 38px); line-height: 1.05; color: #fff; text-shadow: 0 2px 20px rgba(251,191,36,.35); }
 .vote-for img { width: 76px; height: 76px; border-radius: 20px; background: #fff; padding: 8px; object-fit: contain; flex-shrink: 0; }
 .slogan { margin: 16px 0 0; text-align: center; font-size: 15.5px; font-weight: 500; color: #ecfdf5; opacity: .95; }
 .hero-cta { display: flex; gap: 10px; margin-top: 18px; }

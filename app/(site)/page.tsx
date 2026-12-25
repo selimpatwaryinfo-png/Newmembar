@@ -4,6 +4,7 @@ import ShareSite from "@/components/ShareSite";
 import { AlertTriangle, Calendar, Card, Clock, Facebook, Image as ImageIcon, MapPin, Phone, Search, User, Users } from "@/components/Icons";
 import { longDate } from "@/lib/i18n";
 import { textEm } from "@/lib/fit";
+import FitLine from "@/components/FitLine";
 import { getManifesto } from "@/lib/manifesto";
 
 export default async function Home() {
@@ -31,18 +32,18 @@ export default async function Home() {
               </div>
               <div className="hero-text">
                 <p className="hero-post">{c.post}</p>
-                <h1 style={{ "--em": textEm(c.name) } as React.CSSProperties}>{c.name}</h1>
-                <div className="chips" style={{ "--em": textEm(c.ward) + textEm(c.union) } as React.CSSProperties}>
+                <FitLine as="h1" em={textEm(c.name)} max={34} wide={42}>{c.name}</FitLine>
+                <FitLine className="chips" em={textEm(c.ward) + textEm(c.union)} max={12.5}>
                   <span>{c.ward}</span>
                   <span>{c.union}</span>
-                </div>
+                </FitLine>
               </div>
             </div>
 
             <div className="vote-for">
               <div>
                 <small>{t("ভোট দিন", "Vote for")}</small>
-                <b>{c.marka}</b>
+                <FitLine as="b" em={textEm(c.marka)} max={38}>{c.marka}</FitLine>
                 <small>{t("মার্কায়", "symbol")}</small>
               </div>
               <img src={c.markaImage} alt="" />
