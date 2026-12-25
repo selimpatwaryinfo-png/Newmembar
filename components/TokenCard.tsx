@@ -4,11 +4,13 @@ import { toPng } from "html-to-image";
 import type { Settings } from "@/lib/settings";
 import { bnDate, type Voter } from "@/lib/bn";
 import { Chat, Download, Share } from "./Icons";
+import { useLang } from "./LangProvider";
 
 type P = { v: Voter; c: Settings; gender: string };
 type Kind = "color" | "pos";
 
 export default function TokenCard({ voter, s: c }: { voter: Voter; s: Settings }) {
+  const { lang, t } = useLang();
   const colorRef = useRef<HTMLDivElement>(null);
   const posRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -19,19 +21,19 @@ export default function TokenCard({ voter, s: c }: { voter: Voter; s: Settings }
   const [smsOpen, setSmsOpen] = useState(false);
   const [smsPhone, setSmsPhone] = useState("");
   const [smsBusy, setSmsBusy] = useState(false);
-  const [smsMsg, setSmsMsg] = useState<{ ok: boolean; t: string } | null>(null);
+  const [smsMsg, setSmsMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   async function sendSms(e: React.FormEvent) {
     e.preventDefault();
     setSmsBusy(true);
     setSmsMsg(null);
     try {
-      const r = await fetch("/api/sms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ voter_no: voter.voter_no, phone: smsPhone }) });
+      const r = await fetch("/api/sms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ voter_no: voter.voter_no, phone: smsPhone, lang }) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok) setSmsMsg({ ok: true, t: "SMS পাঠানো হয়েছে। কিছুক্ষণের মধ্যে ফোনে পৌঁছাবে।" });
-      else setSmsMsg({ ok: false, t: j.error || "SMS পাঠানো যায়নি।" });
+      if (r.ok) setSmsMsg({ ok: true, text: t("SMS পাঠানো হয়েছে। কিছুক্ষণের মধ্যে ফোনে পৌঁছাবে।", "SMS sent. It will arrive shortly.") });
+      else setSmsMsg({ ok: false, text: j.error || t("SMS পাঠানো যায়নি।", "The SMS could not be sent.") });
     } catch {
-      setSmsMsg({ ok: false, t: "SMS পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখুন।" });
+      setSmsMsg({ ok: false, text: t("SMS পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখুন।", "The SMS could not be sent. Check your internet connection.") });
     } finally {
       setSmsBusy(false);
     }
@@ -105,12 +107,12 @@ export default function TokenCard({ voter, s: c }: { voter: Voter; s: Settings }
 
   return (
     <div className="token-wrap">
-      <div className="slip-kind" role="tablist" aria-label="স্লিপের ধরন">
+      <div className="slip-kind" role="tablist" aria-label={t("স্লিপের ধরন", "Slip type")}>
         <button type="button" role="tab" aria-selected={kind === "color"} className={kind === "color" ? "on" : ""} onClick={() => setKind("color")}>
-          <span className="sk-dot color" /> রঙিন স্লিপ
+          <span className="sk-dot color" /> {t("রঙিন স্লিপ", "Colour slip")}
         </button>
         <button type="button" role="tab" aria-selected={kind === "pos"} className={kind === "pos" ? "on" : ""} onClick={() => setKind("pos")}>
-          <span className="sk-dot pos" /> সাদা-কালো (POS)
+          <span className="sk-dot pos" /> {t("সাদা-কালো (POS)", "Black & white (POS)")}
         </button>
       </div>
 
@@ -126,31 +128,31 @@ export default function TokenCard({ voter, s: c }: { voter: Voter; s: Settings }
         </div>
       )}
 
-      {kind === "pos" && <p className="pos-hint">৮০মিমি থার্মাল প্রিন্টারের মাপে (৫৭৬ ডট)। ডাউনলোড করে প্রিন্টারের অ্যাপ দিয়ে প্রিন্ট করুন।</p>}
+      {kind === "pos" && <p className="pos-hint">{t("৮০মিমি থার্মাল প্রিন্টারের মাপে (৫৭৬ ডট)। ডাউনলোড করে প্রিন্টারের অ্যাপ দিয়ে প্রিন্ট করুন।", "Sized for 80 mm thermal printers (576 dots). Download it and print from your printer app.")}</p>}
 
       <div className="token-actions">
         <button className="btn-primary" onClick={share} disabled={busy}>
-          {busy ? <span className="spinner" /> : <Share size={20} />} {busy ? "তৈরি হচ্ছে..." : "ছবি শেয়ার করুন"}
+          {busy ? <span className="spinner" /> : <Share size={20} />} {busy ? t("তৈরি হচ্ছে...", "Preparing...") : t("ছবি শেয়ার করুন", "Share image")}
         </button>
-        <button className="btn-soft" onClick={download} disabled={busy}><Download size={20} /> ডাউনলোড</button>
+        <button className="btn-soft" onClick={download} disabled={busy}><Download size={20} /> {t("ডাউনলোড", "Download")}</button>
       </div>
       {c.smsEnabled && voter.voter_no && (
         <div className="sms-box">
           {!smsOpen ? (
-            <button type="button" className="btn-outline sms-open" onClick={() => setSmsOpen(true)}><Chat size={19} /> স্লিপ SMS-এ নিন</button>
+            <button type="button" className="btn-outline sms-open" onClick={() => setSmsOpen(true)}><Chat size={19} /> {t("স্লিপ SMS-এ নিন", "Get the slip by SMS")}</button>
           ) : (
             <form className="sms-form" onSubmit={sendSms}>
-              <label htmlFor="sms-phone">যে মোবাইল নম্বরে স্লিপের তথ্য যাবে</label>
+              <label htmlFor="sms-phone">{t("যে মোবাইল নম্বরে স্লিপের তথ্য যাবে", "Mobile number to send the slip details to")}</label>
               <div className="sms-row">
                 <input id="sms-phone" type="tel" inputMode="numeric" placeholder="01XXXXXXXXX" value={smsPhone} onChange={(e) => setSmsPhone(e.target.value)} maxLength={16} required />
-                <button className="btn-primary" disabled={smsBusy}>{smsBusy ? "পাঠানো হচ্ছে..." : "পাঠান"}</button>
+                <button className="btn-primary" disabled={smsBusy}>{smsBusy ? t("পাঠানো হচ্ছে...", "Sending...") : t("পাঠান", "Send")}</button>
               </div>
-              {smsMsg && <p className={smsMsg.ok ? "sms-ok" : "sms-err"}>{smsMsg.t}</p>}
+              {smsMsg && <p className={smsMsg.ok ? "sms-ok" : "sms-err"}>{smsMsg.text}</p>}
             </form>
           )}
         </div>
       )}
-      {kind === "pos" && <button type="button" className="btn-link pos-printbtn" onClick={() => window.print()}>কম্পিউটার থেকে সরাসরি প্রিন্ট করুন</button>}
+      {kind === "pos" && <button type="button" className="btn-link pos-printbtn" onClick={() => window.print()}>{t("কম্পিউটার থেকে সরাসরি প্রিন্ট করুন", "Print directly from a computer")}</button>}
     </div>
   );
 }

@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
-import { getSettings } from "@/lib/settings";
+import { getSite } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import { Image as ImageIcon } from "@/components/Icons";
 
-export const revalidate = 30;
 export async function generateMetadata(): Promise<Metadata> {
-  const c = await getSettings();
-  return { title: `ফটো গ্যালারি | ${c.name}` };
+  const { c, t } = await getSite();
+  return { title: `${t("ফটো গ্যালারি", "Photo gallery")} | ${c.name}` };
 }
 
 export default async function GalleryPage() {
-  const c = await getSettings();
+  const { c, t } = await getSite();
   const items = c.gallery ?? [];
   return (
     <main>
-      <PageHero icon={<ImageIcon size={22} />} title="ফটো গ্যালারি" sub="উঠান বৈঠক, গণসংযোগ আর এলাকার কাজের ছবি" />
+      <PageHero icon={<ImageIcon size={22} />} title={t("ফটো গ্যালারি", "Photo gallery")} sub={t("উঠান বৈঠক, গণসংযোগ আর এলাকার কাজের ছবি", "Photos of courtyard meetings, outreach and local work")} />
       <section className="search-section">
         {items.length === 0 ? (
-          <div className="panel empty-panel">শীঘ্রই ছবি যোগ করা হবে।</div>
+          <div className="panel empty-panel">{t("শীঘ্রই ছবি যোগ করা হবে।", "Photos will be added soon.")}</div>
         ) : (
           <div className="gallery">
             {items.map((g, i) => (

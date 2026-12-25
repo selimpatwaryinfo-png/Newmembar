@@ -1,30 +1,28 @@
 import type { Metadata } from "next";
-import { getSettings } from "@/lib/settings";
+import { getSite } from "@/lib/site";
 import VoterSearch from "@/components/VoterSearch";
 import { Card, Clock } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
 
-export const revalidate = 30;
-
 export async function generateMetadata(): Promise<Metadata> {
-  const c = await getSettings();
-  return { title: `ভোটার স্লিপ খুঁজুন | ${c.name} | ${c.marka} মার্কা` };
+  const { c, t } = await getSite();
+  return { title: `${t("ভোটার স্লিপ খুঁজুন", "Find voter slip")} | ${c.name} | ${t(`${c.marka} মার্কা`, `Symbol: ${c.marka}`)}` };
 }
 
 export default async function SlipPage() {
-  const c = await getSettings();
+  const { raw: c, t } = await getSite(); // স্লিপ সবসময় বাংলায় ছাপা হয়
   return (
     <>
       <main>
-        <PageHero icon={<Card size={22} />} title="ভোটার স্লিপ খুঁজুন" sub="নাম ও জন্মতারিখ দিয়ে আপনার সিরিয়াল নম্বর জেনে নিন" />
+        <PageHero icon={<Card size={22} />} title={t("ভোটার স্লিপ খুঁজুন", "Find voter slip")} sub={t("নাম ও জন্মতারিখ দিয়ে আপনার সিরিয়াল নম্বর জেনে নিন", "Find your serial number by name and date of birth")} />
         <section className="search-section">
           <div className="panel search-panel">
             {c.slipEnabled ? <VoterSearch s={c} /> : (
               <div className="slip-off">
                 <span className="slip-off-ic"><Clock size={30} /></span>
-                <b>ভোটার স্লিপ সেবা এখন বন্ধ আছে</b>
-                <p>শীঘ্রই আবার চালু হবে। একটু পরে আবার দেখুন।</p>
-                <a href="/" className="btn-primary">হোমপেজে যান</a>
+                <b>{t("ভোটার স্লিপ সেবা এখন বন্ধ আছে", "The voter slip service is closed for now")}</b>
+                <p>{t("শীঘ্রই আবার চালু হবে। একটু পরে আবার দেখুন।", "It will be back soon. Please check again later.")}</p>
+                <a href="/" className="btn-primary">{t("হোমপেজে যান", "Go to the home page")}</a>
               </div>
             )}
           </div>

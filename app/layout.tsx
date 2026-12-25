@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Bengali } from "next/font/google";
-import { getSettings } from "@/lib/settings";
+import { getLang, getSite } from "@/lib/site";
 import "./globals.css";
 
 // Noto Sans Bengali: সরকারি/প্রচলিত বাংলা অক্ষর ও অংকের মতো (১ স্পষ্ট বোঝা যায়)
@@ -8,23 +8,23 @@ const font = Noto_Sans_Bengali({ subsets: ["bengali", "latin"], weight: ["400", 
 const display = Noto_Sans_Bengali({ subsets: ["bengali", "latin"], weight: ["600", "700", "800"], display: "swap", variable: "--font-display" });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const candidate = await getSettings();
+  const { c, t } = await getSite();
   return {
-    title: `${candidate.name} | ${candidate.marka} মার্কা | ${candidate.ward}`,
-    description: `${candidate.union}, ${candidate.ward} — ভোটার স্লিপ খুঁজুন ও ${candidate.marka} মার্কায় ভোট দিন।`,
+    title: `${c.name} | ${t(`${c.marka} মার্কা`, `Symbol: ${c.marka}`)} | ${c.ward}`,
+    description: `${c.union}, ${c.ward} — ${t(`ভোটার স্লিপ খুঁজুন ও ${c.marka} মার্কায় ভোট দিন।`, `Find your voter slip and vote for ${c.marka}.`)}`,
     openGraph: {
-      title: `${candidate.marka} মার্কায় ভোট দিন — ${candidate.name}`,
-      description: "নাম বা জন্মতারিখ দিয়ে আপনার ভোটার স্লিপ খুঁজুন",
-      images: [candidate.photo],
+      title: `${t(`${c.marka} মার্কায় ভোট দিন`, `Vote for ${c.marka}`)} — ${c.name}`,
+      description: t("নাম বা জন্মতারিখ দিয়ে আপনার ভোটার স্লিপ খুঁজুন", "Find your voter slip by name or date of birth"),
+      images: [c.photo],
     },
   };
 }
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#064e3b" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn">
+    <html lang={await getLang()}>
       <body className={`${font.variable} ${display.variable}`}>{children}</body>
     </html>
   );

@@ -1,27 +1,17 @@
-import { getSettings } from "@/lib/settings";
+import { getSite } from "@/lib/site";
 import Countdown from "@/components/Countdown";
 import ShareSite from "@/components/ShareSite";
-import { AlertTriangle, Calendar, Card, Chat, Check, Clock, Facebook, Image as ImageIcon, MapPin, Phone, Search, User, Users } from "@/components/Icons";
-import { toBn } from "@/lib/bn";
+import { AlertTriangle, Calendar, Card, Clock, Facebook, Image as ImageIcon, MapPin, Phone, Search, User, Users } from "@/components/Icons";
+import { longDate } from "@/lib/i18n";
 import { getManifesto } from "@/lib/manifesto";
 
-export const revalidate = 30; // অ্যাডমিনে বদলালে সর্বোচ্চ ৩০ সেকেন্ডে সাইটে দেখাবে
-
-const BN_MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
-function bnLongDate(iso: string) {
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return "";
-  const bd = new Date(d.getTime() + 6 * 3600 * 1000); // বাংলাদেশ সময়
-  return `${toBn(bd.getUTCDate())} ${BN_MONTHS[bd.getUTCMonth()]} ${toBn(bd.getUTCFullYear())}`;
-}
-
 export default async function Home() {
-  const c = await getSettings();
+  const { c, lang, t, n } = await getSite();
   const gallery = c.gallery ?? [];
-  const manifesto = getManifesto(c);
-  const wa = c.whatsapp ? `https://wa.me/${c.whatsapp}` : "";
-  const shareText = `${c.marka} মার্কায় ভোট দিন — ${c.name}। আপনার ভোটার স্লিপ খুঁজুন:`;
-  const date = bnLongDate(c.electionDate);
+  const manifesto = getManifesto(c, lang);
+  const total = manifesto.sections.reduce((a, x) => a + x.items.length, 0);
+  const shareText = t(`${c.marka} মার্কায় ভোট দিন — ${c.name}। আপনার ভোটার স্লিপ খুঁজুন:`, `Vote for ${c.marka} — ${c.name}. Find your voter slip:`);
+  const date = longDate(c.electionDate, lang);
 
   return (
     <>
@@ -30,7 +20,7 @@ export default async function Home() {
         <section className="hero">
           <div className="hero-glow" aria-hidden />
           <div className="hero-in">
-            <span className="eyebrow"><span className="dot" /> ইউনিয়ন পরিষদ নির্বাচন {date && `· ${date}`}</span>
+            <span className="eyebrow"><span className="dot" /> {t("ইউনিয়ন পরিষদ নির্বাচন", "Union Parishad Election")} {date && `· ${date}`}</span>
             <div className="hero-grid">
               <div className="hero-photo-wrap">
                 <img src={c.photo} alt={c.name} className="hero-photo" />
@@ -50,9 +40,9 @@ export default async function Home() {
 
             <div className="vote-for">
               <div>
-                <small>ভোট দিন</small>
+                <small>{t("ভোট দিন", "Vote for")}</small>
                 <b>{c.marka}</b>
-                <small>মার্কায়</small>
+                <small>{t("মার্কায়", "symbol")}</small>
               </div>
               <img src={c.markaImage} alt="" />
             </div>
@@ -61,13 +51,13 @@ export default async function Home() {
 
             <div className="hero-cta">
               {c.slipEnabled
-                ? <a href="/slip" className="btn-light"><Search size={20} /> ভোটার স্লিপ খুঁজুন</a>
-                : <a href="/about" className="btn-light"><User size={20} /> প্রার্থী পরিচিতি</a>}
-              {c.phone && <a href={`tel:${c.phone}`} className="btn-glass"><Phone size={20} /> কল করুন</a>}
+                ? <a href="/slip" className="btn-light"><Search size={20} /> {t("ভোটার স্লিপ খুঁজুন", "Find voter slip")}</a>
+                : <a href="/about" className="btn-light"><User size={20} /> {t("প্রার্থী পরিচিতি", "About the candidate")}</a>}
+              {c.phone && <a href={`tel:${c.phone}`} className="btn-glass"><Phone size={20} /> {t("কল করুন", "Call")}</a>}
             </div>
 
             <div className="cd-wrap">
-              <p className="cd-title"><Clock size={16} /> ভোটের বাকি</p>
+              <p className="cd-title"><Clock size={16} /> {t("ভোটের বাকি", "Time left to vote")}</p>
               <Countdown target={c.electionDate} />
             </div>
           </div>
@@ -78,66 +68,66 @@ export default async function Home() {
           <a href="/about" className="about-teaser">
             <img src={c.photo} alt="" />
             <div>
-              <span className="kicker">প্রার্থী পরিচিতি</span>
+              <span className="kicker">{t("প্রার্থী পরিচিতি", "About the candidate")}</span>
               <b>{c.name}</b>
               {(c.political ?? []).filter((p) => p.current).map((p) => <small key={p.role}>{p.role}{p.org ? `, ${p.org}` : ""}</small>)}
-              <em>ব্যক্তিগত ও রাজনৈতিক পরিচিতি দেখুন →</em>
+              <em>{t("ব্যক্তিগত ও রাজনৈতিক পরিচিতি দেখুন →", "See personal and political profile →")}</em>
             </div>
           </a>
         </section>
 
         <section className="section" id="promises">
           <a href="/manifesto" className="mf-teaser">
-            <span className="kicker light">নির্বাচনী অঙ্গীকারনামা</span>
+            <span className="kicker light">{t("নির্বাচনী অঙ্গীকারনামা", "Election pledge")}</span>
             <b>{manifesto.tagline}</b>
-            <p>{toBn(manifesto.sections.length)}টি বিষয়ে {toBn(manifesto.sections.reduce((a, x) => a + x.items.length, 0))}টি অঙ্গীকার</p>
+            <p>{t(`${n(manifesto.sections.length)}টি বিষয়ে ${n(total)}টি অঙ্গীকার`, `${total} pledges on ${manifesto.sections.length} topics`)}</p>
             <div className="mf-teaser-grid">
               {manifesto.sections.slice(0, 6).map((x) => <span key={x.title}>{x.title}</span>)}
             </div>
-            <em>পুরো অঙ্গীকারনামা পড়ুন →</em>
+            <em>{t("পুরো অঙ্গীকারনামা পড়ুন →", "Read the full pledge →")}</em>
           </a>
         </section>
 
         <section className="section" id="center">
           <div className="section-head">
-            <span className="kicker">ভোটের দিন</span>
-            <h2>যা জানা দরকার</h2>
+            <span className="kicker">{t("ভোটের দিন", "Voting day")}</span>
+            <h2>{t("যা জানা দরকার", "What you need to know")}</h2>
           </div>
           <div className="info-list">
             <div className="info">
               <span className="info-ic"><MapPin size={20} /></span>
               <div>
-                <small>ভোটকেন্দ্র</small>
+                <small>{t("ভোটকেন্দ্র", "Polling centre")}</small>
                 <b>{c.pollingCenter}</b>
-                {c.pollingCenterMap && <a href={c.pollingCenterMap} target="_blank" rel="noreferrer">ম্যাপে দেখুন →</a>}
+                {c.pollingCenterMap && <a href={c.pollingCenterMap} target="_blank" rel="noreferrer">{t("ম্যাপে দেখুন →", "See on map →")}</a>}
               </div>
             </div>
             {date && (
               <div className="info">
                 <span className="info-ic"><Calendar size={20} /></span>
-                <div><small>ভোটের তারিখ</small><b>{date}</b></div>
+                <div><small>{t("ভোটের তারিখ", "Date of voting")}</small><b>{date}</b></div>
               </div>
             )}
             <div className="info">
               <span className="info-ic"><Card size={20} /></span>
-              <div><small>সাথে নিন</small><b>জাতীয় পরিচয়পত্র (NID) আর ভোটার স্লিপ</b></div>
+              <div><small>{t("সাথে নিন", "Bring with you")}</small><b>{t("জাতীয় পরিচয়পত্র (NID) আর ভোটার স্লিপ", "National ID card (NID) and voter slip")}</b></div>
             </div>
             <div className="info">
               <span className="info-ic"><Users size={20} /></span>
-              <div><small>বুথ</small><b>পুরুষ ও মহিলাদের জন্য আলাদা বুথ, সিরিয়াল নম্বর মনে রাখুন</b></div>
+              <div><small>{t("বুথ", "Booth")}</small><b>{t("পুরুষ ও মহিলাদের জন্য আলাদা বুথ, সিরিয়াল নম্বর মনে রাখুন", "Separate booths for men and women; remember your serial number")}</b></div>
             </div>
           </div>
           <a href="/guide" className="guide-link">
             <span className="info-ic"><AlertTriangle size={20} /></span>
-            <div><b>ভোটার সচেতনতা ও নির্বাচনী নির্দেশিকা</b><small>ভোটের আগে, ভোটের সময় ও পরে যা করবেন — পড়ুন →</small></div>
+            <div><b>{t("ভোটার সচেতনতা ও নির্বাচনী নির্দেশিকা", "Voter awareness and election guide")}</b><small>{t("ভোটের আগে, ভোটের সময় ও পরে যা করবেন — পড়ুন →", "What to do before, during and after voting →")}</small></div>
           </a>
         </section>
 
         {gallery.length > 0 && (
           <section className="section" id="gallery">
             <div className="section-head">
-              <span className="kicker">ফটো গ্যালারি</span>
-              <h2>মাঠে-ময়দানে আমরা</h2>
+              <span className="kicker">{t("ফটো গ্যালারি", "Photo gallery")}</span>
+              <h2>{t("মাঠে-ময়দানে আমরা", "Out among the people")}</h2>
             </div>
             <div className="home-gal">
               {gallery.slice(0, 3).map((g, i) => (
@@ -150,8 +140,8 @@ export default async function Home() {
                 {gallery[3] && <img src={gallery[3].url} alt="" loading="lazy" />}
                 <div>
                   <ImageIcon size={26} />
-                  <b>আরও দেখুন</b>
-                  <small>{gallery.length > 3 ? `+${toBn(gallery.length - 3)} ছবি` : "পুরো গ্যালারি"}</small>
+                  <b>{t("আরও দেখুন", "See more")}</b>
+                  <small>{gallery.length > 3 ? t(`+${n(gallery.length - 3)} ছবি`, `+${gallery.length - 3} photos`) : t("পুরো গ্যালারি", "Full gallery")}</small>
                 </div>
               </a>
             </div>
@@ -161,15 +151,15 @@ export default async function Home() {
         <section className="section">
           <div className="final-cta">
             <img src={c.markaImage} alt="" />
-            <h3>{c.marka} মার্কায় ভোট দিয়ে<br />{c.name}-কে জয়যুক্ত করুন</h3>
-            <ShareSite text={shareText} className="btn-light" label="বন্ধুদের সাথে শেয়ার করুন" />
+            <h3>{t(`${c.marka} মার্কায় ভোট দিয়ে`, `Vote for ${c.marka}`)}<br />{t(`${c.name}-কে জয়যুক্ত করুন`, `Help ${c.name} win`)}</h3>
+            <ShareSite text={shareText} className="btn-light" label={t("বন্ধুদের সাথে শেয়ার করুন", "Share with friends")} />
           </div>
         </section>
 
         <footer className="footer">
           <p><b>{c.name}</b> · {c.post}</p>
           <p>{c.ward}, {c.union}, {c.upazila}</p>
-          {c.facebook && <a href={c.facebook} target="_blank" rel="noreferrer" className="fb"><Facebook size={18} /> ফেসবুক পেজ</a>}
+          {c.facebook && <a href={c.facebook} target="_blank" rel="noreferrer" className="fb"><Facebook size={18} /> {t("ফেসবুক পেজ", "Facebook page")}</a>}
         </footer>
       </main>
     </>

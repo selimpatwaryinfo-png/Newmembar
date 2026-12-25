@@ -35,6 +35,14 @@ export const candidate = {
   // রাজনৈতিক পরিচিতি (উপরে পুরনো, নিচে বর্তমান)
   political: [] as { role: string; org: string; period: string; current: boolean }[],
   gallery: [] as { url: string; caption: string }[],
+  // ইংরেজি সংস্করণ (ঐচ্ছিক; খালি থাকলে ইংরেজিতেও বাংলাটাই দেখায়)
+  en: {
+    name: "", post: "", ward: "", union: "", upazila: "", marka: "", slogan: "",
+    profession: "", education: "", father: "", mother: "", dob: "", religion: "", village: "", postOffice: "", thana: "", district: "", nationality: "",
+    pollingCenter: "", bio: "",
+    political: "",      // প্রতি লাইনে: Role | Organisation | Period
+    manifestoText: "",
+  },
   promises: [
     "রাস্তাঘাট ও ড্রেনেজ ব্যবস্থার উন্নয়ন",
     "সরকারি ভাতা ও সুবিধা প্রকৃত প্রাপকের কাছে পৌঁছানো",

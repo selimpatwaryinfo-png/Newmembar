@@ -1,7 +1,7 @@
 "use client";
 import { Share } from "./Icons";
 
-export default function ShareSite({ text, className, label = "শেয়ার" }: { text: string; className?: string; label?: string }) {
+export default function ShareSite({ text, className, label }: { text: string; className?: string; label: string }) {
   async function onClick() {
     const url = window.location.origin;
     try {

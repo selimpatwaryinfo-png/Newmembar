@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Download, Share, Upload } from "./Icons";
 
 import { framesFor, SIZE } from "@/lib/frames";
+import { useLang } from "./LangProvider";
 
 const clamp = (v: number) => Math.max(-500, Math.min(500, v));
 
@@ -17,6 +18,7 @@ function loadImage(src: string, cors = false): Promise<HTMLImageElement> {
 }
 
 export default function FrameMaker({ marka, markaImage, name, ward, union, candidatePhoto, electionDate, pollingCenter }: { marka: string; markaImage: string; name: string; ward: string; union: string; candidatePhoto: string; electionDate: string; pollingCenter: string }) {
+  const { t, n } = useLang();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
   const [zoom, setZoom] = useState(1);
@@ -53,7 +55,7 @@ export default function FrameMaker({ marka, markaImage, name, ward, union, candi
       setZoom(1);
       setOff({ x: 0, y: 0 });
     } catch {
-      setErr("ছবিটা খোলা যায়নি, অন্য ছবি দিন।");
+      setErr(t("ছবিটা খোলা যায়নি, অন্য ছবি দিন।", "The photo could not be opened. Try another one."));
     }
   }
 
@@ -66,7 +68,7 @@ export default function FrameMaker({ marka, markaImage, name, ward, union, candi
     setBusy(true);
     const b = await getBlob();
     setBusy(false);
-    if (!b) return setErr("ছবি তৈরি করা যায়নি।");
+    if (!b) return setErr(t("ছবি তৈরি করা যায়নি।", "The image could not be created."));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(b);
     a.download = "profile-frame.png";
@@ -77,7 +79,7 @@ export default function FrameMaker({ marka, markaImage, name, ward, union, candi
     setBusy(true);
     try {
       const b = await getBlob();
-      if (!b) return setErr("ছবি তৈরি করা যায়নি।");
+      if (!b) return setErr(t("ছবি তৈরি করা যায়নি।", "The image could not be created."));
       const file = new File([b], "profile-frame.png", { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text: design === "support" ? `আমি ${name}কে সমর্থন করি` : `আমি ভোট দেব ${marka} মার্কায়` });
       else { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = file.name; a.click(); }
@@ -105,41 +107,41 @@ export default function FrameMaker({ marka, markaImage, name, ward, union, candi
         onPointerUp={() => { drag.current = null; }}
         onPointerCancel={() => { drag.current = null; }}
       />
-      {FRAMES.length > 1 && <div className="frame-designs" role="tablist" aria-label="ফ্রেমের ডিজাইন">
+      {FRAMES.length > 1 && <div className="frame-designs" role="tablist" aria-label={t("ফ্রেমের ডিজাইন", "Frame design")}>
         {FRAMES.map((f, i) => (
           <button key={f.id} type="button" role="tab" aria-selected={design === f.id} className={design === f.id ? "on" : ""} onClick={() => setDesign(f.id)}>
-            <i>{["১", "২", "৩", "৪", "৫", "৬"][i]}</i>{f.label}
+            <i>{n(i + 1)}</i>{t(f.label, f.labelEn)}
           </button>
         ))}
       </div>}
       <label className="btn-soft file-pick">
-        <Upload size={20} /> {photo ? "অন্য ছবি বাছাই করুন" : "আপনার ছবি বাছাই করুন"}
+        <Upload size={20} /> {photo ? t("অন্য ছবি বাছাই করুন", "Choose another photo") : t("আপনার ছবি বাছাই করুন", "Choose your photo")}
         <input type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
       </label>
       {photo && (
         <div className="frame-adjust">
-          <p className="frame-tip">ছবিতে আঙুল রেখে টেনে উপর-নিচ বা ডানে-বামে সরাতে পারবেন।</p>
+          <p className="frame-tip">{t("ছবিতে আঙুল রেখে টেনে উপর-নিচ বা ডানে-বামে সরাতে পারবেন।", "Drag the photo with your finger to move it.")}</p>
           <label className="zoom">
-            <span>বড়/ছোট</span>
+            <span>{t("বড়/ছোট", "Zoom")}</span>
             <input type="range" min={1} max={2.5} step={0.05} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} />
           </label>
           <label className="zoom">
-            <span>উপর/নিচ</span>
+            <span>{t("উপর/নিচ", "Up/down")}</span>
             <input type="range" min={-500} max={500} step={2} value={off.y} onChange={(e) => setOff((o) => ({ ...o, y: Number(e.target.value) }))} />
           </label>
           <label className="zoom">
-            <span>ডান/বাম</span>
+            <span>{t("ডান/বাম", "Left/right")}</span>
             <input type="range" min={-500} max={500} step={2} value={off.x} onChange={(e) => setOff((o) => ({ ...o, x: Number(e.target.value) }))} />
           </label>
-          <button type="button" className="btn-link frame-reset" onClick={() => { setZoom(1); setOff({ x: 0, y: 0 }); }}>আগের মতো করুন</button>
+          <button type="button" className="btn-link frame-reset" onClick={() => { setZoom(1); setOff({ x: 0, y: 0 }); }}>{t("আগের মতো করুন", "Reset")}</button>
         </div>
       )}
       {err && <p className="alert">{err}</p>}
       <div className="token-actions">
-        <button className="btn-primary" onClick={share} disabled={busy || !photo}><Share size={20} /> শেয়ার করুন</button>
-        <button className="btn-soft" onClick={download} disabled={busy || !photo}><Download size={20} /> ডাউনলোড</button>
+        <button className="btn-primary" onClick={share} disabled={busy || !photo}><Share size={20} /> {t("শেয়ার করুন", "Share")}</button>
+        <button className="btn-soft" onClick={download} disabled={busy || !photo}><Download size={20} /> {t("ডাউনলোড", "Download")}</button>
       </div>
-      <p className="hint">আপনার ছবি কোথাও আপলোড হয় না, শুধু আপনার ফোনেই ফ্রেম তৈরি হয়।</p>
+      <p className="hint">{t("আপনার ছবি কোথাও আপলোড হয় না, শুধু আপনার ফোনেই ফ্রেম তৈরি হয়।", "Your photo is not uploaded anywhere; the frame is made on your phone.")}</p>
     </div>
   );
 }

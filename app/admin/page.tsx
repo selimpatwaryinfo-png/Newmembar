@@ -4,11 +4,13 @@ import type { Session } from "@supabase/supabase-js";
 import { getAdminClient } from "@/lib/supabase";
 import { defaultSettings, mergeSettings, type Settings } from "@/lib/settings";
 import { toBn } from "@/lib/bn";
+import { parsePolitical, type EnKey } from "@/lib/i18n";
+import { manifestoEn } from "@/lib/manifesto.en";
 import { shrinkImage } from "@/lib/image";
 import { manifesto as defaultManifesto, manifestoToText, parseManifesto } from "@/lib/manifesto";
 import { Trash, Upload, User, Briefcase, MapPin, Phone, Chat, Image as ImageIc, Flag, Star, Book, Users, Megaphone, Shield, Mail, Eye, LogOut, External, Save, Settings2, Search, Check, AlertTriangle, Camera } from "@/components/Icons";
 
-type TextKey = Exclude<keyof Settings, "promises" | "gallery" | "bio" | "political" | "slipEnabled" | "smsEnabled" | "manifestoText">;
+type TextKey = Exclude<keyof Settings, "promises" | "gallery" | "bio" | "political" | "slipEnabled" | "smsEnabled" | "manifestoText" | "en">;
 type Row = { id: number; name: string; phone: string | null; area: string | null; note?: string | null; message?: string | null; photos?: string[] | null; created_at: string };
 type Field = { key: TextKey; label: string; placeholder?: string; wide?: boolean; type?: string };
 const GROUPS: { id: string; title: string; sub: string; icon: React.ReactNode; fields: Field[] }[] = [
@@ -45,6 +47,8 @@ const GROUPS: { id: string; title: string; sub: string; icon: React.ReactNode; f
     { key: "facebook", label: "ফেসবুক পেজ লিংক (ঐচ্ছিক)", wide: true, type: "url" },
   ] },
 ];
+// ইংরেজি সংস্করণের ঘর (উপরের ঘরগুলোর মধ্যে যেগুলোর ইংরেজি লাগে)
+const EN_FIELDS = GROUPS.flatMap((g) => g.fields).filter((f): f is Field & { key: TextKey & EnKey } => f.key in defaultSettings.en);
 const waLink = (n: string) => { const d = n.replace(/\D/g, ""); return `https://wa.me/${d.startsWith("0") ? "88" + d : d}`; };
 
 function Section({ id, title, sub, icon, open, setOpen, children }: { id: string; title: string; sub: string; icon: React.ReactNode; open: string; setOpen: (v: string) => void; children: React.ReactNode }) {
@@ -74,6 +78,7 @@ export default function AdminPage() {
   const polToText = (p: Settings["political"]) => p.map((x) => [x.role, x.org, x.current ? "বর্তমান" : x.period].join(" | ")).join("\n");
   const [politicalText, setPoliticalText] = useState(polToText(defaultSettings.political));
   const [mfText, setMfText] = useState(manifestoToText(defaultManifesto));
+  const [mfTextEn, setMfTextEn] = useState(manifestoToText(manifestoEn, "en"));
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [stats, setStats] = useState<{ gender: string; total: number }[]>([]);
@@ -110,6 +115,7 @@ export default function AdminPage() {
       setPromisesText(merged.promises.join("\n"));
       setPoliticalText(polToText(merged.political));
       setMfText(merged.manifestoText?.trim() ? merged.manifestoText : manifestoToText(defaultManifesto));
+      setMfTextEn(merged.en.manifestoText.trim() ? merged.en.manifestoText : manifestoToText(manifestoEn, "en"));
       const st = await sb.rpc("voter_stats");
       if (st.data) setStats(st.data as { gender: string; total: number }[]);
       const [v, r] = await Promise.all([
@@ -188,11 +194,9 @@ export default function AdminPage() {
   async function save() {
     setMsg("");
     setBusy(true);
-    const political = politicalText.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
-      const [role = "", org = "", period = ""] = l.split("|").map((x) => x.trim());
-      return { role, org, period, current: period.includes("বর্তমান") };
-    });
-    const data: Settings = { ...s, political, manifestoText: mfText.trim() === manifestoToText(defaultManifesto).trim() ? "" : mfText, promises: promisesText.split("\n").map((x) => x.trim()).filter(Boolean) };
+    const political = parsePolitical(politicalText);
+    const en = { ...s.en, manifestoText: mfTextEn.trim() === manifestoToText(manifestoEn, "en").trim() ? "" : mfTextEn };
+    const data: Settings = { ...s, en, political, manifestoText: mfText.trim() === manifestoToText(defaultManifesto).trim() ? "" : mfText, promises: promisesText.split("\n").map((x) => x.trim()).filter(Boolean) };
     const { error, count } = await sb!
       .from("site_settings")
       .update({ data, updated_at: new Date().toISOString() }, { count: "exact" })
@@ -235,6 +239,7 @@ export default function AdminPage() {
   const female = stats.find((x) => x.gender === "female")?.total ?? 0;
   const q = query.trim().toLowerCase();
   const shown = q ? rows.filter((r) => [r.name, r.phone, r.area, r.note, r.message].some((v) => v && v.toLowerCase().includes(q))) : rows;
+  const setEn = (key: EnKey, v: string) => setS((p) => ({ ...p, en: { ...p.en, [key]: v } }));
   const set = (key: TextKey, v: string) => setS((p) => ({ ...p, [key]: v }));
 
   return (
@@ -388,6 +393,30 @@ export default function AdminPage() {
 
           <Section open={openSec} setOpen={setOpenSec} id="bio" title="প্রার্থী পরিচিতি" sub="পরিচিতি পেজের লেখা" icon={<Book size={20} />}>
             <div className="ad-input"><textarea rows={7} value={s.bio} onChange={(e) => setS((p) => ({ ...p, bio: e.target.value }))} placeholder="প্রার্থীর সম্পর্কে কয়েক লাইন লিখুন" /></div>
+          </Section>
+
+          <Section open={openSec} setOpen={setOpenSec} id="english" title="ইংরেজি তথ্য (ঐচ্ছিক)" sub="সাইট ইংরেজিতে দেখলে এগুলো দেখাবে" icon={<External size={20} />}>
+            <p className="ad-hint">যে ঘর খালি রাখবেন, ইংরেজিতেও সেটার বাংলা লেখাই দেখাবে।</p>
+            <div className="ad-grid">
+              {EN_FIELDS.map((f) => (
+                <label key={f.key} className={`ad-field${f.wide ? " wide" : ""}`}>
+                  <span>{f.label} (ইংরেজিতে)</span>
+                  <div className="ad-input"><input value={s.en[f.key]} placeholder={String(s[f.key] ?? "")} onChange={(e) => setEn(f.key, e.target.value)} /></div>
+                </label>
+              ))}
+              <label className="ad-field wide">
+                <span>প্রার্থী পরিচিতি (ইংরেজিতে)</span>
+                <div className="ad-input"><textarea rows={5} value={s.en.bio} onChange={(e) => setEn("bio", e.target.value)} /></div>
+              </label>
+              <label className="ad-field wide">
+                <span>রাজনৈতিক পরিচিতি (ইংরেজিতে): Role | Organisation | Period, বর্তমান পদে Present</span>
+                <div className="ad-input"><textarea rows={5} value={s.en.political} onChange={(e) => setEn("political", e.target.value)} /></div>
+              </label>
+              <label className="ad-field wide">
+                <span>অঙ্গীকারনামা (ইংরেজিতে)</span>
+                <div className="ad-input"><textarea rows={12} value={mfTextEn} onChange={(e) => setMfTextEn(e.target.value)} /></div>
+              </label>
+            </div>
           </Section>
 
           <Section open={openSec} setOpen={setOpenSec} id="gallery" title="ফটো গ্যালারি" sub={`${toBn((s.gallery ?? []).length)} টি ছবি`} icon={<ImageIc size={20} />}>

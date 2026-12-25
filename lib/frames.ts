@@ -18,7 +18,7 @@ export type FrameOpts = {
   union: string;
 };
 
-export type FrameDesign = { id: string; label: string; draw: (ctx: CanvasRenderingContext2D, o: FrameOpts) => void };
+export type FrameDesign = { id: string; label: string; labelEn: string; draw: (ctx: CanvasRenderingContext2D, o: FrameOpts) => void };
 
 const GREEN = "#006a4e";
 const GREEN_D = "#023d2c";
@@ -259,8 +259,8 @@ function campaignDraw(ctx: CanvasRenderingContext2D, o: FrameOpts, support: bool
   }
 }
 
-const support: FrameDesign = { id: "support", label: "সমর্থন করি", draw: (ctx, o) => campaignDraw(ctx, o, true) };
-const campaign: FrameDesign = { id: "campaign", label: "মার্কায় ভোট দিন", draw: (ctx, o) => campaignDraw(ctx, o, false) };
+const support: FrameDesign = { id: "support", label: "সমর্থন করি", labelEn: "I support", draw: (ctx, o) => campaignDraw(ctx, o, true) };
+const campaign: FrameDesign = { id: "campaign", label: "মার্কায় ভোট দিন", labelEn: "Vote for symbol", draw: (ctx, o) => campaignDraw(ctx, o, false) };
 
 // মার্কা ঠিক না হওয়া পর্যন্ত শুধু "সমর্থন করি" ফ্রেম দেখাই
 export const framesFor = (marka: string) => (!marka || marka === "মার্কার নাম" ? [support] : [support, campaign]);

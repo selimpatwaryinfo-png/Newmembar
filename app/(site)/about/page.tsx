@@ -1,28 +1,27 @@
 import type { Metadata } from "next";
-import { getSettings } from "@/lib/settings";
+import { getSite } from "@/lib/site";
 import { Award, Calendar, Flag, Home, Landmark, Mail, MapPin, Moon, Star, User, Users } from "@/components/Icons";
 
-export const revalidate = 30;
 export async function generateMetadata(): Promise<Metadata> {
-  const c = await getSettings();
-  return { title: `প্রার্থী পরিচিতি | ${c.name}`, description: `${c.name} — ব্যক্তিগত ও রাজনৈতিক পরিচিতি` };
+  const { c, t } = await getSite();
+  return { title: `${t("প্রার্থী পরিচিতি", "About the candidate")} | ${c.name}`, description: `${c.name} — ${t("ব্যক্তিগত ও রাজনৈতিক পরিচিতি", "Personal and political profile")}` };
 }
 
 export default async function AboutPage() {
-  const c = await getSettings();
+  const { c, t } = await getSite();
   const personal = [
-    { icon: <User size={18} />, label: "নাম", value: c.name },
-    { icon: <Users size={18} />, label: "পিতা", value: c.father },
-    { icon: <Users size={18} />, label: "মাতা", value: c.mother },
-    { icon: <Calendar size={18} />, label: "জন্ম তারিখ", value: c.dob },
-    { icon: <Home size={18} />, label: "গ্রাম", value: c.village },
-    { icon: <Mail size={18} />, label: "পোস্ট অফিস", value: c.postOffice },
-    { icon: <MapPin size={18} />, label: "থানা", value: c.thana },
-    { icon: <Landmark size={18} />, label: "জেলা", value: c.district },
-    { icon: <Moon size={18} />, label: "ধর্ম", value: c.religion },
-    { icon: <Flag size={18} />, label: "জাতীয়তা", value: c.nationality },
-    ...(c.profession ? [{ icon: <Award size={18} />, label: "পেশা", value: c.profession }] : []),
-    ...(c.education ? [{ icon: <Award size={18} />, label: "শিক্ষা", value: c.education }] : []),
+    { icon: <User size={18} />, label: t("নাম", "Name"), value: c.name },
+    { icon: <Users size={18} />, label: t("পিতা", "Father"), value: c.father },
+    { icon: <Users size={18} />, label: t("মাতা", "Mother"), value: c.mother },
+    { icon: <Calendar size={18} />, label: t("জন্ম তারিখ", "Date of birth"), value: c.dob },
+    { icon: <Home size={18} />, label: t("গ্রাম", "Village"), value: c.village },
+    { icon: <Mail size={18} />, label: t("পোস্ট অফিস", "Post office"), value: c.postOffice },
+    { icon: <MapPin size={18} />, label: t("থানা", "Thana"), value: c.thana },
+    { icon: <Landmark size={18} />, label: t("জেলা", "District"), value: c.district },
+    { icon: <Moon size={18} />, label: t("ধর্ম", "Religion"), value: c.religion },
+    { icon: <Flag size={18} />, label: t("জাতীয়তা", "Nationality"), value: c.nationality },
+    ...(c.profession ? [{ icon: <Award size={18} />, label: t("পেশা", "Profession"), value: c.profession }] : []),
+    ...(c.education ? [{ icon: <Award size={18} />, label: t("শিক্ষা", "Education"), value: c.education }] : []),
   ].filter((x) => x.value);
   const political = c.political ?? [];
   const current = political.filter((p) => p.current);
@@ -32,8 +31,8 @@ export default async function AboutPage() {
       <section className="about-hero">
         <img src={c.photo} alt={c.name} className="about-photo" />
         <h1>{c.name}</h1>
-        <p>{c.ward}ের {c.post}</p>
-        <span className="about-marka"><img src={c.markaImage} alt="" /> {c.marka} মার্কা</span>
+        <p>{t(`${c.ward}ের ${c.post}`, `${c.post}, ${c.ward}`)}</p>
+        <span className="about-marka"><img src={c.markaImage} alt="" /> {t(`${c.marka} মার্কা`, `Symbol: ${c.marka}`)}</span>
         {current.length > 0 && (
           <div className="about-current">
             {current.map((p) => (
@@ -44,7 +43,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="section">
-        <div className="section-head"><span className="kicker">ব্যক্তিগত</span><h2>ব্যক্তিগত পরিচিতি</h2></div>
+        <div className="section-head"><span className="kicker">{t("ব্যক্তিগত", "Personal")}</span><h2>{t("ব্যক্তিগত পরিচিতি", "Personal profile")}</h2></div>
         <div className="facts">
           {personal.map((f) => (
             <div className="fact" key={f.label}>
@@ -57,14 +56,14 @@ export default async function AboutPage() {
 
       {political.length > 0 && (
         <section className="section">
-          <div className="section-head"><span className="kicker">রাজনৈতিক</span><h2>রাজনৈতিক পরিচিতি</h2></div>
+          <div className="section-head"><span className="kicker">{t("রাজনৈতিক", "Political")}</span><h2>{t("রাজনৈতিক পরিচিতি", "Political profile")}</h2></div>
           <ol className="timeline">
             {[...political].reverse().map((p, i) => (
               <li key={p.role + i} className={p.current ? "now" : ""}>
                 <span className="tl-dot" />
                 <div className="tl-card">
-                  <span className="tl-period">{p.current ? "বর্তমান" : p.period}</span>
-                  <b>{p.current ? "" : "সাবেক "}{p.role}</b>
+                  <span className="tl-period">{p.current ? t("বর্তমান", "Present") : p.period}</span>
+                  <b>{p.current ? "" : t("সাবেক ", "Former ")}{p.role}</b>
                   {p.org && <small>{p.org}</small>}
                 </div>
               </li>
@@ -75,7 +74,7 @@ export default async function AboutPage() {
 
       {c.bio && (
         <section className="section">
-          <div className="section-head"><span className="kicker">পরিচিতি</span><h2>আমার কথা</h2></div>
+          <div className="section-head"><span className="kicker">{t("পরিচিতি", "Profile")}</span><h2>{t("আমার কথা", "In my words")}</h2></div>
           <div className="prose">
             {c.bio.split("\n").filter(Boolean).map((para, i) => <p key={i}>{para}</p>)}
           </div>
@@ -84,18 +83,18 @@ export default async function AboutPage() {
 
       <section className="section">
         <a href="/manifesto" className="mf-teaser">
-          <span className="kicker light">প্রতিশ্রুতি</span>
-          <b>আমার নির্বাচনী অঙ্গীকারনামা</b>
-          <p>জনসেবাই লক্ষ্য, এলাকার উন্নয়নই অঙ্গীকার</p>
-          <em>পুরো অঙ্গীকারনামা পড়ুন →</em>
+          <span className="kicker light">{t("প্রতিশ্রুতি", "Pledge")}</span>
+          <b>{t("আমার নির্বাচনী অঙ্গীকারনামা", "My election pledge")}</b>
+          <p>{t("জনসেবাই লক্ষ্য, এলাকার উন্নয়নই অঙ্গীকার", "Public service is the goal, local development is the pledge")}</p>
+          <em>{t("পুরো অঙ্গীকারনামা পড়ুন →", "Read the full pledge →")}</em>
         </a>
       </section>
 
       <section className="section">
         <div className="final-cta">
           <img src={c.markaImage} alt="" />
-          <h3>{c.ward}ের মেম্বার পদে<br />{c.marka} মার্কায় ভোট দিন</h3>
-          {c.slipEnabled && <a href="/slip" className="btn-light"><Star size={20} /> আপনার ভোটার স্লিপ দেখুন</a>}
+          <h3>{t(`${c.ward}ের মেম্বার পদে`, `For Member of ${c.ward}`)}<br />{t(`${c.marka} মার্কায় ভোট দিন`, `vote for ${c.marka}`)}</h3>
+          {c.slipEnabled && <a href="/slip" className="btn-light"><Star size={20} /> {t("আপনার ভোটার স্লিপ দেখুন", "See your voter slip")}</a>}
         </div>
       </section>
     </main>

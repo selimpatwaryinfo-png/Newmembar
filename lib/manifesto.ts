@@ -1,3 +1,6 @@
+import { manifestoEn } from "./manifesto.en";
+import type { Lang } from "./i18n";
+
 // নির্বাচনী অঙ্গীকারনামা (প্রার্থীর দেওয়া লেখা)
 export const manifesto: Manifesto = {
   "title": "আমার নির্বাচনী অঙ্গীকারনামা",
@@ -169,6 +172,10 @@ const RESERVED: Record<string, "intro" | "personal" | "vows" | "closing"> = {
   "ব্যক্তিগত অঙ্গীকার": "personal",
   "শপথ": "vows",
   "শেষ কথা": "closing",
+  "Introduction": "intro",
+  "Personal pledge": "personal",
+  "Vows": "vows",
+  "Closing": "closing",
 };
 
 const ICON_WORDS: [RegExp, string][] = [
@@ -183,17 +190,24 @@ const ICON_WORDS: [RegExp, string][] = [
   [/বিচার|সম্প্রীতি|ন্যায়/, "scale"],
 ];
 const iconFor = (title: string) =>
-  manifesto.sections.find((s) => s.title === title)?.icon ?? ICON_WORDS.find(([re]) => re.test(title))?.[1] ?? "handshake";
+  [...manifesto.sections, ...manifestoEn.sections].find((s) => s.title === title)?.icon ?? ICON_WORDS.find(([re]) => re.test(title))?.[1] ?? "handshake";
 
-export function manifestoToText(m: Manifesto): string {
-  const out: string[] = [`শিরোনাম: ${m.title}`, `ট্যাগলাইন: ${m.tagline}`, "", "## ভূমিকা", ...m.intro, ""];
+// লেখার ফরম্যাটের নামগুলো, দুই ভাষায়
+const WORDS = {
+  bn: { title: "শিরোনাম", tagline: "ট্যাগলাইন", note: "নোট", motto: "মূলমন্ত্র", special: "বিশেষ", intro: "ভূমিকা", personal: "ব্যক্তিগত অঙ্গীকার", vows: "শপথ", closing: "শেষ কথা" },
+  en: { title: "Title", tagline: "Tagline", note: "Note", motto: "Motto", special: "Special", intro: "Introduction", personal: "Personal pledge", vows: "Vows", closing: "Closing" },
+};
+
+export function manifestoToText(m: Manifesto, lang: Lang = "bn"): string {
+  const w = WORDS[lang];
+  const out: string[] = [`${w.title}: ${m.title}`, `${w.tagline}: ${m.tagline}`, "", `## ${w.intro}`, ...m.intro, ""];
   for (const s of m.sections) {
     out.push(`## ${s.title}`, ...s.items.map((x) => `- ${x}`));
-    if (s.special) out.push(`বিশেষ: ${s.special}`);
+    if (s.special) out.push(`${w.special}: ${s.special}`);
     out.push("");
   }
-  out.push("## ব্যক্তিগত অঙ্গীকার", ...m.personal, "", "## শপথ", ...m.vows.map((x) => `- ${x}`), "", "## শেষ কথা", ...m.closing, "");
-  out.push(`নোট: ${m.closingNote}`, `মূলমন্ত্র: ${m.motto}`);
+  out.push(`## ${w.personal}`, ...m.personal, "", `## ${w.vows}`, ...m.vows.map((x) => `- ${x}`), "", `## ${w.closing}`, ...m.closing, "");
+  out.push(`${w.note}: ${m.closingNote}`, `${w.motto}: ${m.motto}`);
   return out.join("\n");
 }
 
@@ -204,14 +218,14 @@ export function parseManifesto(text: string): Manifesto {
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) continue;
-    const kv = line.match(/^(শিরোনাম|ট্যাগলাইন|নোট|মূলমন্ত্র|বিশেষ)\s*[:：]\s*(.*)$/);
+    const kv = line.match(/^(শিরোনাম|ট্যাগলাইন|নোট|মূলমন্ত্র|বিশেষ|Title|Tagline|Note|Motto|Special)\s*[:：]\s*(.*)$/);
     if (kv) {
       const [, k, v] = kv;
-      if (k === "শিরোনাম") m.title = v;
-      else if (k === "ট্যাগলাইন") m.tagline = v;
-      else if (k === "নোট") m.closingNote = v;
-      else if (k === "মূলমন্ত্র") m.motto = v;
-      else if (k === "বিশেষ" && cur) cur.special = v;
+      if (k === WORDS.bn.title || k === WORDS.en.title) m.title = v;
+      else if (k === WORDS.bn.tagline || k === WORDS.en.tagline) m.tagline = v;
+      else if (k === WORDS.bn.note || k === WORDS.en.note) m.closingNote = v;
+      else if (k === WORDS.bn.motto || k === WORDS.en.motto) m.motto = v;
+      else if ((k === WORDS.bn.special || k === WORDS.en.special) && cur) cur.special = v;
       continue;
     }
     const h = line.match(/^#+\s*(.+)$/);
@@ -231,10 +245,14 @@ export function parseManifesto(text: string): Manifesto {
   return m;
 }
 
-// সেটিংসে লেখা থাকলে সেটা, না থাকলে ডিফল্ট
-export function getManifesto(s: { manifestoText?: string }): Manifesto {
-  const t = (s.manifestoText ?? "").trim();
-  if (!t) return manifesto;
-  const m = parseManifesto(t);
-  return m.sections.length ? m : (manifesto);
+const written = (text: string | undefined): Manifesto | null => {
+  const m = text?.trim() ? parseManifesto(text) : null;
+  return m && m.sections.length ? m : null;
+};
+
+// সেটিংসে লেখা থাকলে সেটা, না থাকলে ডিফল্ট। বাংলাটা বদলানো কিন্তু ইংরেজি লেখা নেই: বাংলাটাই দেখাই।
+export function getManifesto(s: { manifestoText?: string; en?: { manifestoText?: string } }, lang: Lang = "bn"): Manifesto {
+  const bn = written(s.manifestoText);
+  if (lang === "en") return written(s.en?.manifestoText) ?? bn ?? manifestoEn;
+  return bn ?? manifesto;
 }

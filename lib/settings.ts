@@ -11,6 +11,7 @@ export function mergeSettings(data: unknown): Settings {
     if (!(k in defaultSettings)) continue;
     if (Array.isArray(v) ? v.length > 0 : v !== null && v !== undefined && v !== "") out[k] = v;
   }
+  out.en = { ...defaultSettings.en, ...(d.en ?? {}) };
   return out as Settings;
 }
 

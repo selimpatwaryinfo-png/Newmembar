@@ -2,8 +2,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft } from "./Icons";
+import SiteMenu from "./SiteMenu";
+import { useLang } from "./LangProvider";
 
-export default function TopBar({ name, marka, markaImage, slip }: { name: string; marka: string; markaImage: string; slip: boolean }) {
+type Props = { name: string; marka: string; markaImage: string; slip: boolean; phone: string; whatsapp: string; facebook: string };
+
+export default function TopBar({ name, marka, markaImage, slip, phone, whatsapp, facebook }: Props) {
+  const { lang, t, setLang } = useLang();
   const home = usePathname() === "/";
   return (
     <header className="topbar">
@@ -13,10 +18,14 @@ export default function TopBar({ name, marka, markaImage, slip }: { name: string
           <img src={markaImage} alt="" />
           <div>
             <b>{name}</b>
-            <small>{marka} মার্কা</small>
+            <small>{t(`${marka} মার্কা`, `Symbol: ${marka}`)}</small>
           </div>
         </Link>
-        {home && slip && <Link href="/slip" className="pill">ভোটার স্লিপ</Link>}
+        <div className="topbar-act">
+          {home && slip && <Link href="/slip" className="pill">{t("ভোটার স্লিপ", "Voter slip")}</Link>}
+          <button type="button" className="lang-btn" onClick={() => setLang(lang === "en" ? "bn" : "en")} aria-label={t("Switch to English", "বাংলায় দেখুন")}>{t("EN", "বাংলা")}</button>
+          <SiteMenu slip={slip} marka={marka} phone={phone} whatsapp={whatsapp} facebook={facebook} name={name} />
+        </div>
       </div>
     </header>
   );
