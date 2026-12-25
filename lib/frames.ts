@@ -69,9 +69,22 @@ function markaBadge(ctx: CanvasRenderingContext2D, o: FrameOpts, cx: number, cy:
 function text(ctx: CanvasRenderingContext2D, t: string, x: number, y: number, font: string, color: string, align: CanvasTextAlign = "center", maxW?: number) {
   ctx.font = font;
   ctx.fillStyle = color;
-  ctx.textAlign = align;
+  put(ctx, t, x, y, align, maxW);
+}
+
+// কিছু iPhone-এ canvas-এর textAlign = "center" কাজ করে না, লেখা ডানে সরে যায়।
+// তাই মাপ নিয়ে বাঁ দিকের শুরুর জায়গা নিজেরাই হিসাব করি, বেশি চওড়া হলে চেপে দিই।
+function put(ctx: CanvasRenderingContext2D, t: string, x: number, y: number, align: CanvasTextAlign = "center", maxW?: number, stroke = false) {
+  ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText(t, x, y, maxW);
+  const w = ctx.measureText(t).width;
+  const k = maxW && w > maxW ? maxW / w : 1;
+  ctx.save();
+  ctx.translate(align === "center" ? x - (w * k) / 2 : x, y);
+  ctx.scale(k, 1);
+  if (stroke) ctx.strokeText(t, 0, 0);
+  else ctx.fillText(t, 0, 0);
+  ctx.restore();
 }
 
 const BN = "০১২৩৪৫৬৭৮৯";
@@ -200,11 +213,10 @@ function campaignDraw(ctx: CanvasRenderingContext2D, o: FrameOpts, support: bool
     const big = (t: string, y: number, size: number, col: string, maxW: number) => {
       ctx.save();
       ctx.font = `800 ${size}px ${o.display}`;
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillStyle = "#5b0b0d";
-      for (let k = 1; k <= 7; k++) ctx.fillText(t, bx + k, y + k, maxW);
-      ctx.lineWidth = 6; ctx.strokeStyle = "#5b0b0d"; ctx.strokeText(t, bx, y, maxW);
-      ctx.fillStyle = col; ctx.fillText(t, bx, y, maxW);
+      for (let k = 1; k <= 7; k++) put(ctx, t, bx + k, y + k, "center", maxW);
+      ctx.lineWidth = 6; ctx.strokeStyle = "#5b0b0d"; put(ctx, t, bx, y, "center", maxW, true);
+      ctx.fillStyle = col; put(ctx, t, bx, y, "center", maxW);
       ctx.restore();
     };
     if (support) {
@@ -251,11 +263,7 @@ function campaignDraw(ctx: CanvasRenderingContext2D, o: FrameOpts, support: bool
 
     // নিচে নাম
     text(ctx, support ? "সাধারণ সদস্য (মেম্বার) পদপ্রার্থী" : o.name, 540, 1000, `800 ${support ? 52 : 66}px ${o.display}`, "#fff", "center", 900);
-    ctx.save();
-    ctx.font = `600 26px ${o.body}`;
-    ctx.fillStyle = "#e7f5ec"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(`${o.ward} · ${o.union}`, 540, 1050, 900);
-    ctx.restore();
+    text(ctx, `${o.ward} · ${o.union}`, 540, 1050, `600 26px ${o.body}`, "#e7f5ec", "center", 900);
   }
 }
 
