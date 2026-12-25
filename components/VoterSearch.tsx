@@ -35,7 +35,8 @@ export default function VoterSearch({ s }: { s: Settings }) {
       if (no.length < 10) return setError(t("পুরো ভোটার নম্বর দিন (১২ সংখ্যা)।", "Enter the full voter number (12 digits)."));
       params = { p_name: null, p_dob: null, p_voter_no: no };
     } else {
-      const nm = name.trim();
+      // তালিকার বানান NFC-তে রাখা, ফোনের কিবোর্ড য়/ড়/ঢ় অন্যভাবে পাঠাতে পারে
+      const nm = name.trim().normalize("NFC");
       const anyDob = day || month || year;
       const fullDob = day && month && year;
       if (anyDob && !fullDob) return setError(t("জন্মতারিখের দিন, মাস ও বছর তিনটাই বাছাই করুন।", "Choose the day, month and year of birth."));
