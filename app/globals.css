@@ -619,13 +619,7 @@ main { margin: 0; padding-bottom: 32px; }
   .pos-print { position: fixed; left: 0; top: 0; width: 80mm; padding: 0; zoom: calc(302 / 576); }
 }
 
-/* ফ্রেম ডিজাইন বাছাই */
 .frame-canvas.sq { border-radius: 22px; }
-.frame-designs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 0 0 12px; }
-.frame-designs button { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: 14px; color: var(--ink-2); cursor: pointer; }
-.frame-designs button i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: #f6eeee; color: var(--muted); }
-.frame-designs button.on { border-color: var(--br-600); color: var(--br-800); box-shadow: 0 0 0 3px rgba(220,50,56,.14); }
-.frame-designs button.on i { background: var(--br-600); color: #fff; }
 .frame-canvas.draggable { touch-action: none; cursor: grab; }
 .frame-canvas.draggable:active { cursor: grabbing; }
 .frame-adjust { margin-bottom: 8px; }

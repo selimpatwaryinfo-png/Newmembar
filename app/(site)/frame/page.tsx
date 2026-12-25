@@ -14,10 +14,10 @@ export default async function FramePage() {
   const c = await getSettings();
   return (
     <main>
-      <PageHero icon={<Camera size={22} />} title="প্রোফাইল ফ্রেম" sub={`নিজের ছবিতে "আমি ${c.name}কে সমর্থন করি" ফ্রেম বসিয়ে ফেসবুকে প্রোফাইল ছবি দিন`} />
+      <PageHero icon={<Camera size={22} />} title="প্রোফাইল ফ্রেম" sub={`নিজের ছবিতে ${c.name}-এর ব্যালট ফ্রেম বসিয়ে ফেসবুকে প্রোফাইল ছবি দিন`} />
       <section className="search-section">
         <div className="panel search-panel">
-          <FrameMaker marka={c.marka} markaImage={c.markaImage} name={c.name} ward={c.ward} union={c.union} candidatePhoto={c.photo} electionDate={c.electionDate} pollingCenter={c.pollingCenter} />
+          <FrameMaker marka={c.marka} markaImage={c.markaImage} name={c.name} ward={c.ward} candidatePhoto={c.photo} electionDate={c.electionDate} />
         </div>
       </section>
     </main>

@@ -12,7 +12,7 @@ export const candidate = {
   slipEnabled: true as boolean,   // ভোটার স্লিপ অপশন চালু/বন্ধ (এডমিন প্যানেল থেকে)
   smsEnabled: false as boolean,   // স্লিপ SMS-এ পাঠানোর অপশন (এডমিন প্যানেল থেকে)
   manifestoText: "",              // অঙ্গীকারনামা (এডমিন থেকে লেখা; খালি থাকলে lib/manifesto.ts-এর লেখা)
-  electionDate: "2027-01-15T08:00:00+06:00", // নির্বাচনের তারিখ ও ভোট শুরুর সময় (বাংলাদেশ সময়)
+  electionDate: "2027-01-21T08:00:00+06:00", // নির্বাচনের তারিখ ও ভোট শুরুর সময় (বাংলাদেশ সময়)
   voterArea: "",
   pollingCenter: "ভোটকেন্দ্রের নাম",
   pollingCenterMap: "",           // গুগল ম্যাপ লিংক (ঐচ্ছিক)
