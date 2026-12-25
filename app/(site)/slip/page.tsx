@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { getSite } from "@/lib/site";
+import { markaLabel } from "@/lib/marka";
 import VoterSearch from "@/components/VoterSearch";
 import { Card, Clock } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { c, t } = await getSite();
-  return { title: `${t("ভোটার স্লিপ খুঁজুন", "Find voter slip")} | ${c.name} | ${t(`${c.marka} মার্কা`, `Symbol: ${c.marka}`)}` };
+  return { title: `${t("ভোটার স্লিপ খুঁজুন", "Find voter slip")} | ${c.name}${c.marka ? ` | ${markaLabel(t, c.marka, "")}` : ""}` };
 }
 
 export default async function SlipPage() {

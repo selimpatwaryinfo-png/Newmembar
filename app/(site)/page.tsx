@@ -1,4 +1,5 @@
 import { getSite } from "@/lib/site";
+import { voteAndName } from "@/lib/marka";
 import Countdown from "@/components/Countdown";
 import ShareSite from "@/components/ShareSite";
 import { AlertTriangle, Calendar, Card, Clock, Facebook, Image as ImageIcon, MapPin, Phone, Search, User, Users } from "@/components/Icons";
@@ -12,7 +13,8 @@ export default async function Home() {
   const gallery = c.gallery ?? [];
   const manifesto = getManifesto(c, lang);
   const total = manifesto.sections.reduce((a, x) => a + x.items.length, 0);
-  const shareText = t(`${c.marka} মার্কায় ভোট দিন — ${c.name}। আপনার ভোটার স্লিপ খুঁজুন:`, `Vote for ${c.marka} — ${c.name}. Find your voter slip:`);
+  const marka = c.marka || t("এখনো নির্ধারিত হয়নি", "Not decided yet");
+  const shareText = voteAndName(t, c.marka, c.name) + t("। আপনার ভোটার স্লিপ খুঁজুন:", ". Find your voter slip:");
   const date = longDate(c.electionDate, lang);
 
   return (
@@ -42,9 +44,9 @@ export default async function Home() {
 
             <div className="vote-for">
               <div>
-                <small>{t("ভোট দিন", "Vote for")}</small>
-                <FitLine as="b" em={textEm(c.marka)} max={38}>{c.marka}</FitLine>
-                <small>{t("মার্কায়", "symbol")}</small>
+                <small>{c.marka ? t("ভোট দিন", "Vote for") : t("নির্বাচনী প্রতীক", "Election symbol")}</small>
+                <FitLine as="b" em={textEm(marka)} max={c.marka ? 38 : 28}>{marka}</FitLine>
+                <small>{c.marka ? t("মার্কায়", "symbol") : t("নির্ধারিত হলে এখানে দেখানো হবে", "It will be shown here once decided")}</small>
               </div>
               <img src={c.markaImage} alt="" />
             </div>
@@ -153,7 +155,7 @@ export default async function Home() {
         <section className="section">
           <div className="final-cta">
             <img src={c.markaImage} alt="" />
-            <h3>{t(`${c.marka} মার্কায় ভোট দিয়ে`, `Vote for ${c.marka}`)}<br />{t(`${c.name}-কে জয়যুক্ত করুন`, `Help ${c.name} win`)}</h3>
+            <h3>{c.marka ? t(`${c.marka} মার্কায় ভোট দিয়ে`, `Vote for ${c.marka}`) : t(`${c.ward}ের মেম্বার পদে`, `For Member of ${c.ward}`)}<br />{t(`${c.name}-কে জয়যুক্ত করুন`, `Help ${c.name} win`)}</h3>
             <ShareSite text={shareText} className="btn-light" label={t("বন্ধুদের সাথে শেয়ার করুন", "Share with friends")} />
           </div>
         </section>

@@ -87,7 +87,7 @@ export default function TokenCard({ voter, s: c }: { voter: Voter; s: Settings }
       if (!url) return;
       const blob = await (await fetch(url)).blob();
       const file = new File([blob], fileName(), { type: "image/png" });
-      const text = `${c.marka} মার্কায় ভোট দিন। আপনার ভোটার স্লিপ খুঁজুন: ${location.origin}`;
+      const text = `${voteBn(c)}। আপনার ভোটার স্লিপ খুঁজুন: ${location.origin}`;
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share(kind === "pos" ? { files: [file] } : { files: [file], text });
       } else {
@@ -157,6 +157,8 @@ export default function TokenCard({ voter, s: c }: { voter: Voter; s: Settings }
   );
 }
 
+const voteBn = (c: Settings) => (c.marka ? `${c.marka} মার্কায় ভোট দিন` : `${c.name}-কে ভোট দিন`);
+
 // ৩) পোস্টার (লাল-সবুজ নির্বাচনী)
 function Poster({ v, c, gender }: P) {
   return (
@@ -172,7 +174,7 @@ function Poster({ v, c, gender }: P) {
       </div>
       <div className="po-marka">
         <img src={c.markaImage} alt="" crossOrigin="anonymous" />
-        <span><b>{c.marka}</b> মার্কায় ভোট দিন</span>
+        {c.marka ? <span><b>{c.marka}</b> মার্কায় ভোট দিন</span> : <span className="po-name"><b>{c.name}</b>-কে ভোট দিন</span>}
       </div>
       <div className="po-body">
         <div className="po-row">
@@ -204,7 +206,7 @@ function PosSlip({ v, c, gender }: P) {
         <img src={c.photo} alt="" className="ps-photo" crossOrigin="anonymous" />
         <b>{c.name}</b>
         <small>{c.post.replace("সাধারণ সদস্য (মেম্বার)", "মেম্বার")}<br />{c.ward}</small>
-        <div className="ps-mk"><img src={c.markaImage} alt="" crossOrigin="anonymous" />{c.marka}</div>
+        {c.marka && <div className="ps-mk"><img src={c.markaImage} alt="" crossOrigin="anonymous" />{c.marka}</div>}
       </div>
       <div className="ps-r">
         <div className="ps-top">
@@ -220,7 +222,7 @@ function PosSlip({ v, c, gender }: P) {
           <div><small>এলাকা</small><b>{c.voterArea}</b></div>
           <div className="full"><small>ভোটকেন্দ্র</small><b>{c.pollingCenter}</b></div>
         </div>
-        <div className="ps-ft">{c.marka} মার্কায় ভোট দিন</div>
+        <div className="ps-ft">{voteBn(c)}</div>
       </div>
     </div>
   );

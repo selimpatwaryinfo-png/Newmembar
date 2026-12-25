@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLang, getSite } from "@/lib/site";
+import { markaLabel } from "@/lib/marka";
 import { guide } from "@/lib/guide";
 import { guideEn } from "@/lib/guide.en";
 import ShareSite from "@/components/ShareSite";
@@ -83,7 +84,7 @@ export default async function GuidePage() {
           {c.slipEnabled && <a href="/slip" className="btn-glass g-slip">{t("আপনার ভোটার স্লিপ ও সিরিয়াল দেখুন", "See your voter slip and serial")}</a>}
         </div>
       </section>
-      <p className="footer">{c.name} · {c.ward} · {t(`${c.marka} মার্কা`, `Symbol: ${c.marka}`)}</p>
+      <p className="footer">{[c.name, c.ward, markaLabel(t, c.marka, "")].filter(Boolean).join(" · ")}</p>
     </main>
   );
 }

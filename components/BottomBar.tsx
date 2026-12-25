@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Info, Camera, Chat, Facebook, Grid, Hand, Home, Image as ImageIcon, Megaphone, MapPin, Phone, Search, Share, Star, User, X } from "./Icons";
 import { useLang } from "./LangProvider";
+import { markaLabel, voteAndName } from "@/lib/marka";
 
 type Props = { slip: boolean; marka: string; markaImage: string; phone: string; whatsapp: string; facebook: string; name: string };
 
@@ -18,10 +19,7 @@ export default function BottomBar({ slip, marka, markaImage, phone, whatsapp, fa
   }, [open]);
 
   async function share() {
-    const text = t(
-      `${marka} মার্কায় ভোট দিন — ${name}। ${slip ? "আপনার ভোটার স্লিপ খুঁজুন:" : "বিস্তারিত দেখুন:"}`,
-      `Vote for ${marka} — ${name}. ${slip ? "Find your voter slip:" : "See details:"}`,
-    );
+    const text = voteAndName(t, marka, name) + (slip ? t("। আপনার ভোটার স্লিপ খুঁজুন:", ". Find your voter slip:") : t("। বিস্তারিত দেখুন:", ". See details:"));
     const url = window.location.origin;
     try {
       if (navigator.share) await navigator.share({ text, url });
@@ -51,9 +49,9 @@ export default function BottomBar({ slip, marka, markaImage, phone, whatsapp, fa
         {slip
           ? <Link href="/slip" className={active("/slip")}><Search size={21} /><span>{t("স্লিপ", "Slip")}</span></Link>
           : <Link href="/about" className={active("/about")}><User size={21} /><span>{t("পরিচিতি", "About")}</span></Link>}
-        <Link href="/frame" className="bb-marka" aria-label={t(`${marka} মার্কা`, `Symbol: ${marka}`)}>
+        <Link href="/frame" className="bb-marka" aria-label={markaLabel(t, marka, t("প্রোফাইল ফ্রেম", "Profile frame"))}>
           <span className="bb-marka-img"><img src={markaImage} alt="" /></span>
-          <span>{marka}</span>
+          <span>{marka || t("ফ্রেম", "Frame")}</span>
         </Link>
         <Link href="/#center"><MapPin size={21} /><span>{t("কেন্দ্র", "Centre")}</span></Link>
         <button type="button" onClick={() => setOpen(true)} className={open ? "on" : ""}><Grid size={21} /><span>{t("আরও", "More")}</span></button>

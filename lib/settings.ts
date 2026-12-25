@@ -7,6 +7,7 @@ export const defaultSettings: Settings = candidate;
 // টেমপ্লেটের নমুনা লেখা: ডাটাবেসে এগুলো থেকে গেলে ধরা হয় ঘরটা পূরণ করা হয়নি
 const PLACEHOLDERS: Partial<Record<keyof Settings, string>> = {
   name: "প্রার্থীর নাম", ward: "০ নং ওয়ার্ড", union: "ইউনিয়ন পরিষদের নাম", upazila: "উপজেলা, জেলা",
+  marka: "মার্কার নাম", pollingCenter: "ভোটকেন্দ্রের নাম",
 };
 
 export function mergeSettings(data: unknown): Settings {

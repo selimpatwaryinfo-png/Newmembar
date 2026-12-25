@@ -4,10 +4,11 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft } from "./Icons";
 import SiteMenu from "./SiteMenu";
 import { useLang } from "./LangProvider";
+import { markaLabel } from "@/lib/marka";
 
-type Props = { name: string; marka: string; markaImage: string; slip: boolean; phone: string; whatsapp: string; facebook: string };
+type Props = { name: string; ward: string; marka: string; markaImage: string; slip: boolean; phone: string; whatsapp: string; facebook: string };
 
-export default function TopBar({ name, marka, markaImage, slip, phone, whatsapp, facebook }: Props) {
+export default function TopBar({ name, ward, marka, markaImage, slip, phone, whatsapp, facebook }: Props) {
   const { lang, t, setLang } = useLang();
   const path = usePathname();
   const home = path === "/";
@@ -19,7 +20,7 @@ export default function TopBar({ name, marka, markaImage, slip, phone, whatsapp,
           <img src={markaImage} alt="" />
           <div>
             <b>{name}</b>
-            <small>{t(`${marka} মার্কা`, `Symbol: ${marka}`)}</small>
+            <small>{markaLabel(t, marka, ward)}</small>
           </div>
         </Link>
         <div className="topbar-act">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getSite } from "@/lib/site";
+import { markaLabel } from "@/lib/marka";
 import { getManifesto } from "@/lib/manifesto";
 import ShareSite from "@/components/ShareSite";
 import { Baby, Book, Check, Hand, Heart, Leaf, Quote, Road, Scale, Shield, Star, Users } from "@/components/Icons";
@@ -22,7 +23,7 @@ export default async function ManifestoPage() {
   return (
     <main>
       <section className="mf-hero">
-        <span className="eyebrow"><span className="dot" /> {c.ward} · {t(`${c.marka} মার্কা`, `Symbol: ${c.marka}`)}</span>
+        <span className="eyebrow"><span className="dot" /> {[c.ward, markaLabel(t, c.marka, c.union)].join(" · ")}</span>
         <h1>{m.title}</h1>
         <p className="mf-tag">“{m.tagline}”</p>
         <div className="mf-stats">
@@ -98,7 +99,7 @@ export default async function ManifestoPage() {
           {m.motto && <div className="mf-motto">{m.motto}</div>}
           <div className="mf-sign">
             <img src={c.photo} alt="" />
-            <div><b>{c.name}</b><small>{t(`${c.ward}ের মেম্বার পদপ্রার্থী · ${c.marka} মার্কা`, `Member candidate, ${c.ward} · Symbol: ${c.marka}`)}</small></div>
+            <div><b>{c.name}</b><small>{[t(`${c.ward}ের মেম্বার পদপ্রার্থী`, `Member candidate, ${c.ward}`), markaLabel(t, c.marka, "")].filter(Boolean).join(" · ")}</small></div>
           </div>
           <ShareSite text={t(`${c.name}-এর নির্বাচনী অঙ্গীকারনামা পড়ুন:`, `Read the election pledge of ${c.name}:`)} className="btn-light" label={t("অঙ্গীকারনামা শেয়ার করুন", "Share the pledge")} />
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Bengali } from "next/font/google";
 import { getLang, getSite } from "@/lib/site";
+import { voteAndName, voteLine, markaLabel } from "@/lib/marka";
 import "./globals.css";
 
 // Noto Sans Bengali: সরকারি/প্রচলিত বাংলা অক্ষর ও অংকের মতো (১ স্পষ্ট বোঝা যায়)
@@ -10,10 +11,10 @@ const display = Noto_Sans_Bengali({ subsets: ["bengali", "latin"], weight: ["600
 export async function generateMetadata(): Promise<Metadata> {
   const { c, t } = await getSite();
   return {
-    title: `${c.name} | ${t(`${c.marka} মার্কা`, `Symbol: ${c.marka}`)} | ${c.ward}`,
-    description: `${c.union}, ${c.ward} — ${t(`ভোটার স্লিপ খুঁজুন ও ${c.marka} মার্কায় ভোট দিন।`, `Find your voter slip and vote for ${c.marka}.`)}`,
+    title: [c.name, markaLabel(t, c.marka, ""), c.ward].filter(Boolean).join(" | "),
+    description: `${c.union}, ${c.ward} — ${t("ভোটার স্লিপ খুঁজুন।", "Find your voter slip.")} ${voteLine(t, c.marka, c.name)}${t("।", ".")}`,
     openGraph: {
-      title: `${t(`${c.marka} মার্কায় ভোট দিন`, `Vote for ${c.marka}`)} — ${c.name}`,
+      title: voteAndName(t, c.marka, c.name),
       description: t("নাম বা জন্মতারিখ দিয়ে আপনার ভোটার স্লিপ খুঁজুন", "Find your voter slip by name or date of birth"),
       images: [c.photo],
     },

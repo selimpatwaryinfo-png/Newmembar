@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Info, Camera, Chat, Facebook, Hand, Home, Image as ImageIcon, Megaphone, MapPin, Phone, Search, Share, Star, User, X } from "./Icons";
 import { useLang } from "./LangProvider";
+import { voteAndName } from "@/lib/marka";
 
 type Props = { slip: boolean; marka: string; phone: string; whatsapp: string; facebook: string; name: string };
 
@@ -21,10 +22,7 @@ export default function SiteMenu({ slip, marka, phone, whatsapp, facebook, name 
   }, [open]);
 
   async function share() {
-    const text = t(
-      `${marka} মার্কায় ভোট দিন — ${name}। ${slip ? "আপনার ভোটার স্লিপ খুঁজুন:" : "বিস্তারিত দেখুন:"}`,
-      `Vote for ${marka} — ${name}. ${slip ? "Find your voter slip:" : "See details:"}`,
-    );
+    const text = voteAndName(t, marka, name) + (slip ? t("। আপনার ভোটার স্লিপ খুঁজুন:", ". Find your voter slip:") : t("। বিস্তারিত দেখুন:", ". See details:"));
     const url = window.location.origin;
     try {
       if (navigator.share) await navigator.share({ text, url });

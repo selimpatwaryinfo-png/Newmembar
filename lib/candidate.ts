@@ -5,7 +5,7 @@ export const candidate = {
   ward: "২ নং ওয়ার্ড",
   union: "৪ নং আমড়াতলী ইউনিয়ন পরিষদ",
   upazila: "কুমিল্লা আদর্শ সদর, কুমিল্লা",
-  marka: "মার্কার নাম",            // যেমন: "তালা", "মোরগ"
+  marka: "",                      // যেমন: "তালা", "মোরগ"; ঠিক না হওয়া পর্যন্ত খালি
   markaImage: "/marka.svg",       // public/ ফোল্ডারে মার্কার ছবি রাখুন
   photo: "/candidate.jpg",        // public/ ফোল্ডারে প্রার্থীর ছবি রাখুন
   slogan: "আপনার একটি ভোট, এলাকার উন্নয়ন",
@@ -13,8 +13,8 @@ export const candidate = {
   smsEnabled: false as boolean,   // স্লিপ SMS-এ পাঠানোর অপশন (এডমিন প্যানেল থেকে)
   manifestoText: "",              // অঙ্গীকারনামা (এডমিন থেকে লেখা; খালি থাকলে lib/manifesto.ts-এর লেখা)
   electionDate: "2027-01-21T08:00:00+06:00", // নির্বাচনের তারিখ ও ভোট শুরুর সময় (বাংলাদেশ সময়)
-  voterArea: "",
-  pollingCenter: "ভোটকেন্দ্রের নাম",
+  voterArea: "২ নং ওয়ার্ড",
+  pollingCenter: "রত্নামতি হাই স্কুল",
   pollingCenterMap: "",           // গুগল ম্যাপ লিংক (ঐচ্ছিক)
   phone: "01781345961",
   whatsapp: "",                   // যেমন: "8801XXXXXXXXX"
@@ -40,7 +40,7 @@ export const candidate = {
   en: {
     name: "Md. Masum Billal", post: "", ward: "Ward No. 2", union: "No. 4 Amratoli Union Parishad", upazila: "Cumilla Adarsha Sadar, Cumilla", marka: "", slogan: "",
     profession: "Businessman", education: "SSC", father: "Md. Shah Alam", mother: "Rehena Begum", dob: "20 June 1981", religion: "Islam", village: "Jashpur", postOffice: "Shimpur", thana: "Cumilla Adarsha Sadar", district: "Cumilla", division: "Chattogram", nationality: "",
-    pollingCenter: "", bio: "",
+    pollingCenter: "Ratnamati High School", bio: "",
     political: "",      // প্রতি লাইনে: Role | Organisation | Period
     manifestoText: "",
   },

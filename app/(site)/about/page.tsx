@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getSite } from "@/lib/site";
+import { markaLabel, voteLine } from "@/lib/marka";
 import { Award, Calendar, Flag, Home, Landmark, Mail, MapPin, Moon, Star, User, Users } from "@/components/Icons";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,7 +34,7 @@ export default async function AboutPage() {
         <img src={c.photo} alt={c.name} className="about-photo" />
         <h1>{c.name}</h1>
         <p>{t(`${c.ward}ের ${c.post}`, `${c.post}, ${c.ward}`)}</p>
-        <span className="about-marka"><img src={c.markaImage} alt="" /> {t(`${c.marka} মার্কা`, `Symbol: ${c.marka}`)}</span>
+        <span className="about-marka"><img src={c.markaImage} alt="" /> {markaLabel(t, c.marka, t("প্রতীক এখনো নির্ধারিত হয়নি", "Symbol not decided yet"))}</span>
         {current.length > 0 && (
           <div className="about-current">
             {current.map((p) => (
@@ -94,7 +95,7 @@ export default async function AboutPage() {
       <section className="section">
         <div className="final-cta">
           <img src={c.markaImage} alt="" />
-          <h3>{t(`${c.ward}ের মেম্বার পদে`, `For Member of ${c.ward}`)}<br />{t(`${c.marka} মার্কায় ভোট দিন`, `vote for ${c.marka}`)}</h3>
+          <h3>{t(`${c.ward}ের মেম্বার পদে`, `For Member of ${c.ward}`)}<br />{voteLine(t, c.marka, c.name)}</h3>
           {c.slipEnabled && <a href="/slip" className="btn-light"><Star size={20} /> {t("আপনার ভোটার স্লিপ দেখুন", "See your voter slip")}</a>}
         </div>
       </section>
