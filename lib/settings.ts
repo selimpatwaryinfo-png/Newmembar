@@ -10,9 +10,16 @@ const PLACEHOLDERS: Partial<Record<keyof Settings, string>> = {
   marka: "মার্কার নাম", pollingCenter: "ভোটকেন্দ্রের নাম",
 };
 
+// ডাটাবেসে অন্য প্রার্থীর নাম থাকলে candidate.ts-এর ব্যক্তিগত তথ্য তার সাথে মেশানো যাবে না
+const OTHER_PERSON: Partial<Settings> = {
+  ward: "", union: "", upazila: "", photo: "/person.jpg", pollingCenter: "", voterArea: "", phone: "", profession: "", education: "",
+  father: "", mother: "", village: "", postOffice: "", thana: "", district: "", division: "", dob: "", religion: "",
+};
+
 export function mergeSettings(data: unknown): Settings {
   const d = (data && typeof data === "object" ? data : {}) as Partial<Settings>;
-  const out = { ...defaultSettings } as Record<string, unknown>;
+  const otherPerson = !!d.name && d.name !== PLACEHOLDERS.name && d.name.trim() !== defaultSettings.name;
+  const out = { ...defaultSettings, ...(otherPerson ? OTHER_PERSON : {}) } as Record<string, unknown>;
   for (const [k, v] of Object.entries(d)) {
     if (!(k in defaultSettings) || k === "en") continue;
     if (v === PLACEHOLDERS[k as keyof Settings]) continue;
@@ -22,7 +29,7 @@ export function mergeSettings(data: unknown): Settings {
   const en = { ...defaultSettings.en };
   for (const k of Object.keys(en) as (keyof Settings["en"])[]) {
     const own = d.en?.[k];
-    en[k] = own || (JSON.stringify(out[k]) === JSON.stringify(defaultSettings[k]) ? en[k] : "");
+    en[k] = own || (!otherPerson && JSON.stringify(out[k]) === JSON.stringify(defaultSettings[k]) ? en[k] : "");
   }
   out.en = en;
   return out as Settings;

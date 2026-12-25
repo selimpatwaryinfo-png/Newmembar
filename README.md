@@ -23,14 +23,15 @@
 ## ধাপ ২ — কোড GitHub-এ
 নতুন একটা **Private** রিপো বানিয়ে এই ফোল্ডারের সব ফাইল আপলোড করুন (Add file → Upload files)।
 
-## ধাপ ৩ — Netlify
-1. https://app.netlify.com → Add new project → **Import an existing project** → GitHub → রিপোটা বেছে নিন।
-2. Build সেটিং নিজে থেকেই আসবে (`netlify.toml` আছে)।
+## ধাপ ৩ — Vercel
+1. রিপোর মালিক GitHub অ্যাকাউন্ট দিয়ে https://vercel.com/new → রিপোর পাশে **Import**।
+2. Build সেটিং নিজে থেকেই আসবে, কিছু বদলাতে হবে না।
 3. **Environment variables**-এ দুটো দিন:
    - `NEXT_PUBLIC_SUPABASE_URL` = Project URL
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = anon / publishable key
-4. Deploy চাপুন। শেষ হলে Site configuration → Change site name দিয়ে ঠিকানা বদলাতে পারবেন।
-   (Vercel-এও একইভাবে Import করে একই দুটো env দিয়ে চালানো যায়।)
+4. Deploy চাপুন। পরে env বদলালে Deployments থেকে **Redeploy** দিতে হবে।
+   প্রতি প্রার্থীর জন্য আলাদা Supabase প্রজেক্ট দিন, নাহলে এক সাইটে আরেকজনের তথ্য দেখাবে।
+   (Netlify-তেও একইভাবে Import করে একই দুটো env দিয়ে চালানো যায়।)
 
 ## ধাপ ৪ — এডমিন প্যানেল
 সাইটের ঠিকানার শেষে `/admin` লিখে ঢুকুন, ধাপ ১-এর ইমেইল/পাসওয়ার্ড দিয়ে লগইন করে সব তথ্য বসিয়ে **সেভ করুন**।
