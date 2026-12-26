@@ -20,7 +20,7 @@ export const candidate = {
   whatsapp: "",                   // যেমন: "8801XXXXXXXXX"
   facebook: "",                   // ফেসবুক পেজ লিংক (ঐচ্ছিক)
   profession: "ব্যবসায়ী",
-  education: "এসএসসি",
+  education: "",
   bio: "",                        // প্রার্থী পরিচিতি (কয়েক লাইন)
   // ব্যক্তিগত পরিচিতি
   father: "মোঃ শাহ আলম",
@@ -39,7 +39,7 @@ export const candidate = {
   // ইংরেজি সংস্করণ (ঐচ্ছিক; খালি থাকলে ইংরেজিতেও বাংলাটাই দেখায়)
   en: {
     name: "Md. Masum Billal", post: "", ward: "Ward No. 2", union: "No. 4 Amratoli Union Parishad", upazila: "Cumilla Adarsha Sadar, Cumilla", marka: "", slogan: "",
-    profession: "Businessman", education: "SSC", father: "Md. Shah Alam", mother: "Rehena Begum", dob: "20 June 1981", religion: "Islam", village: "Jashpur", postOffice: "Shimpur", thana: "Cumilla Adarsha Sadar", district: "Cumilla", division: "Chattogram", nationality: "",
+    profession: "Businessman", education: "", father: "Md. Shah Alam", mother: "Rehena Begum", dob: "20 June 1981", religion: "Islam", village: "Jashpur", postOffice: "Shimpur", thana: "Cumilla Adarsha Sadar", district: "Cumilla", division: "Chattogram", nationality: "",
     pollingCenter: "Ratnamati High School", bio: "",
     political: "",      // প্রতি লাইনে: Role | Organisation | Period
     manifestoText: "",
